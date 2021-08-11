@@ -1,1 +1,1 @@
-AutomationML Engine 
+[Home](https://github.com/AutomationML/AMLEngine2.1/wiki) | [Installation](https://github.com/AutomationML/AMLEngine2.1/wiki/Install) | [API](https://github.com/AutomationML/AMLEngine2.1/wiki/API) | [Examples](https://github.com/AutomationML/AMLEngine2.1/wiki/Examples) | [Solutions](https://github.com/AutomationML/AMLEngine2.1/tree/master/Samples)
