@@ -111,7 +111,7 @@ void ValidateName (CAEXDocument document)
 ## See Also
 
 #### Reference
-- [NameValidation](Aml.Engine.Services/ValidatorService/NameValidation)
+- [NameValidation](wiki/Aml.Engine.Services/ValidatorService/NameValidation.md)
 - [UniqueNameService](Aml.Engine.Services/UniqueNameService/README.md)
 
 
