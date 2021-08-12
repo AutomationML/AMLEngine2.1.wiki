@@ -8,11 +8,11 @@ This topic contains the following sections:
 <li><a href="#see-also">See Also</a></li>
 </ul>
 
-To validate a document, a service, which implements the [IValidator](Aml.Engine.Services.Interfaces/IValidator_1/README.md) interface has to be used. The **Aml.Engine** currently contains one implementation of this interface, the [ValidatorService](Aml.Engine.Services/ValidatorService/README.md). If validation issues are detected, also possible repair options are included in the validation result. See the [ValidationElement](Aml.Engine.Services/ValidationElement/README.md) class, which information is included in the validation result.
+To validate a document, a service, which implements the [IValidator](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services.Interfaces/IValidator_1/README.md) interface has to be used. The **Aml.Engine** currently contains one implementation of this interface, the [ValidatorService](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidatorService/README.md). If validation issues are detected, also possible repair options are included in the validation result. See the [ValidationElement](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationElement/README.md) class, which information is included in the validation result.
 
 ## Validating a document
 
-This example show, how a document can be validated and how the obtained result can be read using extension methods, defined in [ValidationResults](Aml.Engine.Services/ValidationResults/README.md).
+This example show, how a document can be validated and how the obtained result can be read using extension methods, defined in [ValidationResults](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationResults/README.md).
 
 **Validate a document**
 
@@ -111,7 +111,7 @@ void ValidateName (CAEXDocument document)
 ## See Also
 
 #### Reference
-- [NameValidation](Aml.Engine.Services/ValidatorService/NameValidation.md)
+- [NameValidation](wiki/Aml.Engine.Services/ValidatorService/NameValidation.md)
 - [UniqueNameService](Aml.Engine.Services/UniqueNameService/README.md)
 
 
