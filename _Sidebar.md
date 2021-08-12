@@ -1,11 +1,11 @@
 **Getting Started**
 * [[Install]]
+* [First Steps with CAEX](Basic)
 
-**API**
+**API Documentation**
 * [Overview](API)
 
 **Examples**
-* [[Basic]]
 * [[Queries]]
 * [[Services]]
 * [[Validation]]

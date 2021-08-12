@@ -1,6 +1,9 @@
 # Basic code examples
 
-These code examples show basic principles for AutomationML application development using the Aml.Engine.
+These code examples show basic principles for AutomationML application development using the **AMLEngine**. 
+The CAEX classes, used in the examples, are shown in the diagram. The CAEX Classes are all defined in the [Aml.Engine.CAEX](Aml.Engine.CAEX\Readme.md) namespace.
+
+![](img/CLMain.png)
 
 ### Basic Examples
 
@@ -49,7 +52,7 @@ myIH = document.CAEXFile.InstanceHierarchy["myIH"];
 myIH = document.CAEXFile.InstanceHierarchy[(Name:"Version", Value:"1.0")];
 ```
 
-#### 5. Traversing a Document
+#### 5. Traversing the Instances of a Document
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -65,6 +68,7 @@ foreach (var instanceHierary in document.CaexFile.InstanceHierarchy)
     }
 }
 ```
+
 #### 6. InternalElement creation by class instantiation.
 
 ``` C#
@@ -78,6 +82,7 @@ var mySuc = mySlib.SystemUnitClass.Append("suClass");
 // insert a new class instance (InternalElement) to the InstanceHierarchy
 var myIE = myIH.Insert (mySuc.CreateClassInstance());
 ```
+
 #### 7. Creation of instance to instance relations with InternalLinks
 
 ``` C#
