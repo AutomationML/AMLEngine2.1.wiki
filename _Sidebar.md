@@ -1,6 +1,7 @@
 **Getting Started**
 * [[Install]]
 * [First Steps with CAEX](Basic)
+* [Working with CAEX Libraries](Libraries)
 * [Working with CAEX Relations](Relations)
 
 **Examples**
