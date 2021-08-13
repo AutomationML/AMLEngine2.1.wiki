@@ -29,7 +29,7 @@ void CreateLibraries (CAEXDocument document)
     document.CAEXFile.InterfaceClassLib.Append ("Ilib_1");
 	
 	// AttributeTypeLibraries are added to the AttributeTypeLib sequence
-    document.CAEXFile.AttributeTypeLib.Append ("Slib_1");
+    document.CAEXFile.AttributeTypeLib.Append ("ATlib_1");
 }
 ```
 
