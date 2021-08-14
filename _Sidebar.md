@@ -3,8 +3,10 @@
 * [First Steps with CAEX](Basic)
 * [Working with CAEX Libraries](Libraries)
 * [Working with CAEX Relations](Relations)
+* [Managing Inheritance](Inheritance)
+* [Attribut Values](Attributes)
 
-**Examples**
+**Extended Examples**
 * [[Queries]]
 * [[Services]]
 * [[Validation]]
