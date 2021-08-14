@@ -1,12 +1,12 @@
 # Basic code examples
 
 These code examples show basic principles for AutomationML application development using the **AMLEngine**. 
-The CAEX classes, used in the examples, are shown in the diagram. The CAEX Classes are all defined in the **Aml.Engine.CAEX** namespace.
+The CAEX classes, used in the examples, are shown in the diagram. The CAEX Classes are all defined in the [Aml.Engine.CAEX](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/README.md) namespace.
 
 ![](images/CLMain.png)
 
-The CAEXDocument represents the base class for creating and processing AutomationML documents. There are various loading methods for processing existing documents. The most common is loading a document from a file. Other loading methods exist for streams or strings.
-Loading a document from a stream is required for processing packed documents of an AutomationML container.
+The [CAEXDocument](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/CAEXDocument/README.md) represents the base class for creating and processing AutomationML documents. There are various loading methods for processing existing documents. The most common is loading a document from a file. Other loading methods exist for streams or strings.
+Loading a document from a stream is required for processing packed documents of an [AutomationML container](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLContainer/README.md).
 
 #### 1. Loading a Document
 
@@ -100,12 +100,3 @@ foreach (var instanceHierary in document.CaexFile.InstanceHierarchy)
 
 #### 7. Insertion of Elements
 
-
-## See Also
-
-
-#### Other Resources
-
-- [Document validation](validation.md)
-- [Query service](queries.md)
-- [Advanced document processing using services](service.md)
