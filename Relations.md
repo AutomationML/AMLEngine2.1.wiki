@@ -5,11 +5,11 @@ In these programming examples, relations between CAEX objects are created and pr
 
 ## Working with Class Instance Relations
 
-In AutomationML, the CAEX elements SystemUnitFamilyType, InterfaceFamilyType, RoleFamilyType and AttributeFamilyType are referred to as classes. Class instances can be created, classes and instances are associated by class-instance relations.
+In AutomationML, the CAEX elements _SystemUnitFamilyType_, _InterfaceFamilyType_, _RoleFamilyType_ and _AttributeFamilyType_ are referred to as classes. It is possible, to instanciate classes; classes and their instances are associated by class-instance relations.
 
-#### 1. InternalElement creation by class instantiation.
+#### 1. **InternalElement** creation by class instantiation.
 
-InternalElements can be created by instantiation of SystemUnitFamilyType elements.
+**InternalElements** can be created by instantiation of **SystemUnitFamilyType** elements.
 
 ![](images/RelationsSUC.png)
 
@@ -34,9 +34,9 @@ void CreateSystemUnitClassInstance()
 }
 ```
 
-#### 2. ExternalInterface creation by class instantiation.
+#### 2. **ExternalInterface** creation by class instantiation.
 
-ExternalInterface elements can be created by instantiation of InterfaceFamilyType elements.
+**ExternalInterface** elements can be created by instantiation of **InterfaceFamilyType** elements.
 
 ![](images/RelationsIC.png)
 
