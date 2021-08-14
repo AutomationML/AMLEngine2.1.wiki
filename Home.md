@@ -18,7 +18,7 @@ The AMLEngine2.1 as well as the previous version are published on NUGET and are 
 
 ### Source code of the AMLEngine2.1
 
-The source code of AMLEngine2.1 is only available to AutomationML [members](https://www.automationml.org/organisation/join-us/). This repository explains the use of the AMLEngine2.1 with sample implementations and sample code snippets. 
+The source code of AMLEngine2.1 is only available to AutomationML [members](https://www.automationml.org/organisation/join-us/). This wiki explains the use of the AMLEngine2.1 with sample code snippets. Sample implementations are provided in the [AMLEngine2.1 repository](https://github.com/AutomationML/AMLEngine2.1#readme).
 
 [1]: https://raw.githubusercontent.com/AutomationML/AMLEngine2.1/master/img/AutomationML-Logo.png
 
