@@ -11,25 +11,25 @@ using Aml.Engine.CAEX;
 
 void CreateLibraries (CAEXDocument document)
 {
-	// libraries are added to the CAEXFile property of a document
-	// each library type is added to the appropriate sequence
+    // libraries are added to the CAEXFile property of a document
+    // each library type is added to the appropriate sequence
 	
-	// InstanceHierarchies are added to the InstanceHierarchy sequence
+    // InstanceHierarchies are added to the InstanceHierarchy sequence
     document.CAEXFile.InstanceHierarchy.Append ("InstanceHierarchy_1");	
     document.CAEXFile.InstanceHierarchy.Append ("InstanceHierarchy_2");
 	
-	// RoleClassLibraries are added to the RoleClassLib sequence
+    // RoleClassLibraries are added to the RoleClassLib sequence
     document.CAEXFile.RoleClassLib.Append ("Rlib_1");
     document.CAEXFile.RoleClassLib.Append ("Rlib_2");
 	
-	// SystemUnitClassLibraries are added to the SystemUnitClassLib sequence
+    // SystemUnitClassLibraries are added to the SystemUnitClassLib sequence
     document.CAEXFile.SystemUnitClassLib.Append ("Slib_1");
 	
-	// InterfaceClassLibraries are added to the InterfaceClassLib sequence
+    // InterfaceClassLibraries are added to the InterfaceClassLib sequence
     document.CAEXFile.InterfaceClassLib.Append ("Ilib_1");
 	
-	// AttributeTypeLibraries are added to the AttributeTypeLib sequence
-    document.CAEXFile.AttributeTypeLib.Append ("Slib_1");
+    // AttributeTypeLibraries are added to the AttributeTypeLib sequence
+    document.CAEXFile.AttributeTypeLib.Append ("ATlib_1");
 }
 ```
 
@@ -47,9 +47,9 @@ using Aml.Engine.AmlObjects;
 
 void ImportStandardLibraries (CAEXDocument document)
 {
-	// AutomationML defines standard class libraries which can be
-	// imported into an existing CAEX document.	Objects, which are defined by AutomationML and are 
-	// specific implementations of CAEX objects are provided in the Aml.Engine.AmlObjects namespace.
+    // AutomationML defines standard class libraries which can be
+    // imported into an existing CAEX document.	Objects, which are defined by AutomationML and are 
+    // specific implementations of CAEX objects are provided in the Aml.Engine.AmlObjects namespace.
 	
     // Gets or imports the standard AutomationMLInterfaceClassLib into the document
     var amlBaseICLib = AutomationMLInterfaceClassLibType.InterfaceClassLib(document);
@@ -75,37 +75,40 @@ using Aml.Engine.CAEX.Extensions;
 
 void ImportLibraries (CAEXDocument sourceDocument, CAEXDocument targetDocument)
 {
-	if (sourceDocument.Schema != targetDocument.Schema)
+    if (sourceDocument.Schema != targetDocument.Schema)
     {
-		return;
-	}
+	return;
+    }
 	
-	// Traverse the source document libraries and import all into the targetDocument.
-	foreach (var library in sourceDocument.CAEXFile)
-	{	
-		switch (library)
-		{
-			case RoleClassLibType rLib:
-				targetDocument.CAEXFile.Import_RoleClassLib (rlib);
-				break;
+    // Traverse the source document libraries and import all into the targetDocument.
+    foreach (var library in sourceDocument.CAEXFile)
+    {	
+	switch (library)
+	{
+	    case RoleClassLibType rLib:
+		targetDocument.CAEXFile.Import_RoleClassLib (rlib);
+		break;
 				
-			case InterfaceClassLibType iLib:
-				targetDocument.CAEXFile.Import_InterfaceClassLibHierarchy (ilib);
-				break;
+	    case InterfaceClassLibType iLib:
+		targetDocument.CAEXFile.Import_InterfaceClassLibHierarchy (ilib);
+		break;
 				
-			case AttributeTypeLibType aLib:
-				targetDocument.CAEXFile.Import_AttributeTypeLib (alib);
-				break;
+	    case AttributeTypeLibType aLib:
+		targetDocument.CAEXFile.Import_AttributeTypeLib (alib);
+		break;
 				
-			case InstanceHierarchyType iH:
-				targetDocument.CAEXFile.Import_InstanceHierarchy (iH);
-				break;
+	    case InstanceHierarchyType iH:
+		targetDocument.CAEXFile.Import_InstanceHierarchy (iH);
+		break;
 				
-			case SystemUnitClassLibType sLib:
-				targetDocument.CAEXFile.Import_SystemUnitClassLibHierarchy (slib);
-				break;
-		}
-	}	
+	    case SystemUnitClassLibType sLib:
+		targetDocument.CAEXFile.Import_SystemUnitClassLibHierarchy (slib);
+		break;
+
+            default:
+                break;
+	}
+    }	
 }
 ```
 
@@ -113,7 +116,7 @@ void ImportLibraries (CAEXDocument sourceDocument, CAEXDocument targetDocument)
 
 #### 4. Export libraries form a source into a target document (Splitting)
 
-Specific features like splitting a document are provided by dedicated services, implemented in the **Aml.Engine.Services** namespace. Libraries in CAEX implement the **ISplitPoint** Interface and are suitable for split operations. **SplitPoints** can be defined for **InternalElementType** objects, too. Exporting libraries using a Split service ensures, that remaining references to the exported library from to the source document are rebuild, according to the alias referencing scheme.
+Specific features like splitting a document are provided by dedicated services, implemented in the **Aml.Engine.Services** namespace. Libraries in CAEX implement the **ISplitPoint** Interface and are suitable for split operations. **SplitPoints** can be defined for **InternalElementType** objects, too. Exporting libraries using a Split service ensures, that remaining references to the exported library from the source document are rebuild, according to  the alias referencing scheme.
 
 
 
