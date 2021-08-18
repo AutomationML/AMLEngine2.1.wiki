@@ -8,8 +8,12 @@ The programming examples show how to create inheritance relations between classe
 
 1. #### Inheritance of SystemUnitClasses
 
+Inheritance of classes can ce defined for _SystemUnitFamilyType_-, _RoleFamilyType_-, _InterfaceFamilyType_- and _AttributeFamilyType_- elements. This example defines _SystemUnitClass_ inheritance, other classes can be treated in the same way.
+
 ``` C#
 using Aml.Engine.CAEX;
+using Aml.Engine.CAEX.Extensions;
+using Aml.Engine.Services;
 
 void CreateSystemUnitClassInheritance (CAEXDocument document)
 {
@@ -44,9 +48,12 @@ void CreateSystemUnitClassInheritance (CAEXDocument document)
 
 2. #### Overriding inherited elements
 
-
+Inherited elements defined in base classes like _AttributeType_- _InternalElementType_- or _ExternalInterfaceType_- elements can be overriden (modified or deleted) in sub-classes.
 
 ``` C#
+using Aml.Engine.CAEX;
+using Aml.Engine.CAEX.Extensions;
+
 void CreateOverridenAttributes(CAEXDocument document)
 {
     // adding a Class library and some classes
@@ -80,3 +87,49 @@ void CreateOverridenAttributes(CAEXDocument document)
 ```
 
 ![](images/Slib2.png)
+
+
+3. #### Processing inheritance relations in role references
+
+Role references can be added to _SystemUnitFamilyType_ objects and _InternalElement_ objects. In this example, role references of a _SystemUnitClass_ are checked, if specific _RoleClasses_ are supported, where the _RoleClasses_ build an inheritance tree.
+
+``` C#
+
+using Aml.Engine.CAEX;
+using Aml.Engine.CAEX.Extensions;
+
+void CheckRoleReference (CAEXDocument document)
+{
+    // adding a SystemUnitClass library and one class
+    var systemUnitClassLib = document.CAEXFile.SystemUnitClassLib.Append("Slib3");
+    var suc1 = systemUnitClassLib.SystemUnitClass.Append("s1");
+
+    // adding a RoleClass library and some classes with inheritance relations
+    var roleClassLib = document.CAEXFile.RoleClassLib.Append("Rlib");
+    var role1 = roleClassLib.RoleClass.Append("r1");
+    var role2 = roleClassLib.RoleClass.Append("r2");
+    var role3 = roleClassLib.RoleClass.Append("r3");
+
+    // role2 is sub-class of role1
+    role2.BaseClass = role1;
+
+    // role3 is sub-class of role2
+    role3.BaseClass = role2;
+
+    // assign role2 to the SystemUnitClass suc1, the role is added as a SupportedRoleClass
+    suc1.AddRoleClassReference(role2);
+
+    // according to the inheritance relation between role1 and role2 the SystemUnitClass owns
+    // a derived relation to role1 as well
+    var hasSupportedRole = suc1.HasRoleClassReference(role1, regardInheritanceOfRoleClasses: true);
+    Debug.Assert(hasSupportedRole);
+
+    // according to the inheritance relation between role2 and role3 the SystemUnitClass can be checked 
+    // for support of a generic role of role3, when no direct support of role3 exists.
+    var supportsGenericRole = suc1.HasGenericRoleClassReference(role3);
+    Debug.Assert(supportsGenericRole);
+}    
+
+```
+
+![](images/roleRef.png)

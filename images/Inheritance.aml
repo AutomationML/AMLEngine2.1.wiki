@@ -1,6 +1,6 @@
 ﻿<CAEXFile SchemaVersion="3.0" FileName="Inheritance.aml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.dke.de/CAEX" xsi:schemaLocation="http://www.dke.de/CAEX CAEX_ClassModel_V.3.0.xsd">
   <SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
-  <SourceDocumentInformation OriginName="AutomationML Editor" OriginID="916578CA-FE0D-474E-A4FC-9E1719892369" OriginVersion="5.5.6.0" LastWritingDateTime="2021-08-16T18:35:13.0337907+02:00" OriginProjectID="unspecified" OriginProjectTitle="unspecified" OriginRelease="5.5.6.0" OriginVendor="AutomationML e.V." OriginVendorURL="www.AutomationML.org" />
+  <SourceDocumentInformation OriginName="AutomationML Editor" OriginID="916578CA-FE0D-474E-A4FC-9E1719892369" OriginVersion="5.5.6.0" LastWritingDateTime="2021-08-16T19:14:34.6307823+02:00" OriginProjectID="unspecified" OriginProjectTitle="unspecified" OriginRelease="5.5.6.0" OriginVendor="AutomationML e.V." OriginVendorURL="www.AutomationML.org" />
   <InterfaceClassLib Name="AutomationMLInterfaceClassLib">
     <Description>Standard Automation Markup Language Interface Class Library</Description>
     <Version>2.2.5</Version>
@@ -62,6 +62,19 @@
     <SystemUnitClass Name="S1" ID="4fea5929-af1b-4b6d-9da5-03afaf52ab88" />
     <SystemUnitClass Name="S2" ID="03a0e1af-81c5-4367-b887-d66cc9d59c00" RefBaseClassPath="Slib/S1" />
     <SystemUnitClass Name="S3" ID="4d9f1a26-0efa-41f2-add4-d70b611ed32e" RefBaseClassPath="Slib/S2" />
+  </SystemUnitClassLib>
+  <SystemUnitClassLib Name="Slib2">
+    <Version>0</Version>
+    <SystemUnitClass Name="S1" ID="b59c050c-da99-4906-9e2a-c95671bf1a2e">
+      <Attribute Name="att1" AttributeDataType="xs:string" />
+    </SystemUnitClass>
+    <SystemUnitClass Name="S2" ID="cb388a9f-c6b4-4e56-b2d0-8d6da5d67b34" RefBaseClassPath="Slib2/S1" />
+    <SystemUnitClass Name="S3" ID="900f54eb-2856-4576-9227-cf424e18517a" RefBaseClassPath="Slib2/S1">
+      <Attribute Name="att1" AttributeDataType="xs:string" />
+    </SystemUnitClass>
+    <SystemUnitClass Name="S4" ID="3a1af223-9140-4dcc-804b-b61a1fad0aa7" RefBaseClassPath="Slib2/S1">
+      <Attribute Name="att1" ChangeMode="delete" />
+    </SystemUnitClass>
   </SystemUnitClassLib>
   <AttributeTypeLib Name="AutomationMLBaseAttributeTypeLib">
     <Description>Standard Automation Markup Language Attribute Type Library</Description>
