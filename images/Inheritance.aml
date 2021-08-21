@@ -1,6 +1,10 @@
 ﻿<CAEXFile SchemaVersion="3.0" FileName="Inheritance.aml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.dke.de/CAEX" xsi:schemaLocation="http://www.dke.de/CAEX CAEX_ClassModel_V.3.0.xsd">
   <SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
-  <SourceDocumentInformation OriginName="AutomationML Editor" OriginID="916578CA-FE0D-474E-A4FC-9E1719892369" OriginVersion="5.5.6.0" LastWritingDateTime="2021-08-16T19:14:34.6307823+02:00" OriginProjectID="unspecified" OriginProjectTitle="unspecified" OriginRelease="5.5.6.0" OriginVendor="AutomationML e.V." OriginVendorURL="www.AutomationML.org" />
+  <SourceDocumentInformation OriginName="AutomationML Editor" OriginID="916578CA-FE0D-474E-A4FC-9E1719892369" OriginVersion="5.6.0.0" LastWritingDateTime="2021-08-20T14:41:47.253762+02:00" OriginProjectID="unspecified" OriginProjectTitle="unspecified" OriginRelease="5.6.0.0" OriginVendor="AutomationML e.V." OriginVendorURL="www.AutomationML.org" />
+  <InstanceHierarchy Name="InstanceHierarchy">
+    <Version>0</Version>
+    <InternalElement Name="InternalElement" ID="b520faaa-9a4f-49b3-a1d5-792f01ec93cc" />
+  </InstanceHierarchy>
   <InterfaceClassLib Name="AutomationMLInterfaceClassLib">
     <Description>Standard Automation Markup Language Interface Class Library</Description>
     <Version>2.2.5</Version>
@@ -67,8 +71,11 @@
     <Version>0</Version>
     <SystemUnitClass Name="S1" ID="b59c050c-da99-4906-9e2a-c95671bf1a2e">
       <Attribute Name="att1" AttributeDataType="xs:string" />
+      <SupportedRoleClass RefRoleClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Product" />
     </SystemUnitClass>
-    <SystemUnitClass Name="S2" ID="cb388a9f-c6b4-4e56-b2d0-8d6da5d67b34" RefBaseClassPath="Slib2/S1" />
+    <SystemUnitClass Name="S2" ID="cb388a9f-c6b4-4e56-b2d0-8d6da5d67b34" RefBaseClassPath="Slib2/S1">
+      <SupportedRoleClass RefRoleClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource" />
+    </SystemUnitClass>
     <SystemUnitClass Name="S3" ID="900f54eb-2856-4576-9227-cf424e18517a" RefBaseClassPath="Slib2/S1">
       <Attribute Name="att1" AttributeDataType="xs:string" />
     </SystemUnitClass>
