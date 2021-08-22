@@ -1,12 +1,10 @@
-### Welcome to the AMLEngine2.1 wiki!
-
 ---
 
 ![][1]
 
 ---
 
-
+## Welcome to the AMLEngine2.1 wiki!
 
 ### What is the AMLEngine2.1
 
