@@ -53,8 +53,6 @@ var document2 = CAEXDocument.New_Document (CAEXSchema.CAEX2_15);
 
 ```
 
-
-
 #### 4. Accessing properties using Indexers
 
 There are index based access methods to get a specific element in a sequence. In most sequences in CAEX, name uniqueness is required. The element name can therefore be used as an index. Another index used is a name-value pair, the name denotes a property of an element and the value denotes the property value.
@@ -97,6 +95,98 @@ foreach (var instanceHierary in document.CaexFile.InstanceHierarchy)
 
 #### 6. Copying Elements
 
+When CAEX Elements are copied you can decide to automatically assign new IDs to the copied elements. If the copied structure contains ID references, then these references will also get updated. When classes are copied, it is possible to copy the class either with or without all its subclasses. 
+
+``` C#
+using Aml.Engine.CAEX;
+
+void CopyElements(CAEXDocument document)
+{
+    // adding a Class library and some classes organized in a class tree 
+    var systemUnitClassLib = document.CAEXFile.SystemUnitClassLib.Append("Slib");
+    var suc1 = systemUnitClassLib.SystemUnitClass.Append("s1");
+    var suc2 = suc1.SystemUnitClass.Append("s2");
+    var suc3 = suc2.SystemUnitClass.Append("s3");
+
+    // adding some elements to the class
+    suc1.InternalElement.Append("ie1");
+
+    // copies the full class tree including the elements
+    var suc1Tree = suc1.Copy(deepCopy:true, assignNewIDs:true, includeSubClasses:true);
+
+    // copies only suc1, omitting the nested classes
+    var suc1Class = suc1.Copy(deepCopy:true, assignNewIDs:true, includeSubClasses:false);
+
+    // copies only suc1, omitting the nested classes and elements
+    var suc1ClassWithoutElements = suc1.Copy(deepCopy:false, assignNewIDs:true, includeSubClasses:false);
+}        
+
+```
 
 #### 7. Insertion of Elements
+
+The CAEX Class model defines various element sequences where you can insert new elements. You need not to know the appropriate sequence for an element, the AML Engine always selects the correct sequence on insertion requests. 
+
+``` C#
+using Aml.Engine.CAEX;
+
+void InsertElements(CAEXDocument document)
+{
+    // adding a Class library and a class with element and attribute
+    var systemUnitClassLib = document.CAEXFile.SystemUnitClassLib.Append("Slib");
+    var suc1 = systemUnitClassLib.SystemUnitClass.Append("s1");
+    var element = suc1.InternalElement.Append("element1");
+    var attribute = suc1.Attribute.Append("attribute1");
+
+    // insert an element copy to the class; the element is automatically
+    // appended to the InternalElement collection of the class.
+    suc1.Insert(element.Copy(), asFirst: false);
+
+    // inserts a copy of the element after the element.
+    element.InsertAfter((InternalElementType)element.Copy());
+
+    // inserts a copy of the element at position 1 of the InternalElement collection
+    // (it becomes the 2nd. element in the collection)
+    suc1.InternalElement.InsertAt(1, (InternalElementType)element.Copy());
+
+    // inserts an attribute copy at the first position
+    suc1.Insert(attribute.Copy(), asFirst: true);
+}      
+
+```
+
+#### 8. Removal of Elements
+
+When elements are removed from a document it is possible for specific elements to also remove all remaining references to the element. 
+
+``` C#
+using Aml.Engine.CAEX;
+
+void RemoveElements(CAEXDocument document)
+{
+    // adding a Class library and some classes organized in a class tree 
+    var systemUnitClassLib = document.CAEXFile.SystemUnitClassLib.Append("Slib");
+    var suc1 = systemUnitClassLib.SystemUnitClass.Append("s1");
+    var suc2 = suc1.SystemUnitClass.Append("s2");
+    var suc3 = suc2.SystemUnitClass.Append("s3");
+    var suc4 = suc2.SystemUnitClass.Append("s3");
+
+    // suc2 becomes a sub class from suc1
+    suc2.BaseClass = suc1;
+
+    // suc3 becomes a sub class from suc2
+    suc3.BaseClass = suc2;
+
+    // suc4 becomes a sub class from suc3
+    suc4.BaseClass = suc3;
+
+    // this will remove the class suc2 and the base class relation in suc3
+    suc2.Remove(removeRelations:true);
+
+    // this will remove the class suc3 but not the base class relation in suc4
+    suc3.Remove(removeRelations:false);
+}
+ 
+
+```
 
