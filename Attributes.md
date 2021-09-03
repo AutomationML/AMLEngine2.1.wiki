@@ -28,10 +28,23 @@ void AttributeValuesAndDataTypes(CAEXDocument document)
     attribute1.Value = System.Xml.XmlConvert.ToString(DateTime.Now, System.Xml.XmlDateTimeSerializationMode.Local);
     attribute1.AttributeDataType = AttributeTypeType.ClrToXmlType(typeof(DateTime));
 
-    // Attributes provide 'AttributeValue'- property (also 'DefaultAttributeValue')
-    // This property selects the correct xml encoding and decoding, depending of the value type.
-    
+    // Attributes provide the 'AttributeValue'- property (also 'DefaultAttributeValue')
+    // This property selects the correct xml encoding and decoding, depending of the assigned AttributeDataType.
     attribute1.AttributeValue = DateTime.Now;
     attribute1.DefaultAttributeValue = DateTime.MinValue;
+
+    // ensure, that the saved value preserves the data type
+    Debug.Assert(attribute1.AttributeValue is DateTime);
+
+    // assignment of a value which doesn't fit to the defined AttributeDataType is rejected
+    attribute1.AttributeValue = 1.0;
+    Debug.Assert(attribute1.AttributeValue.Equals(1.0)==false);
+
+    // reset the datatype to change the value and type
+    attribute1.AttributeDataType = AttributeTypeType.ClrToXmlType(typeof(double)); 
+    attribute1.AttributeValue = 1.0;
+
+    // ensure, that the saved value preserves the changed data type
+    Debug.Assert(attribute1.AttributeValue is double);
 }
 ``` 
