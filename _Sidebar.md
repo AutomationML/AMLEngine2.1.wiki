@@ -7,6 +7,7 @@
 * [Attribut Values](Attributes)
 
 **Extended Examples**
+* [[Mirrors]]
 * [[Queries]]
 * [[Services]]
 * [[Validation]]
