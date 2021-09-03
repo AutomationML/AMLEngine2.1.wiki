@@ -22,15 +22,15 @@ void AttributeValuesAndDataTypes(CAEXDocument document)
     // has to define the correct xml format for the desired data type himself.
 
     // storing a date time value, using 'Value' and 'AttributeDataType'.
-	// The standard .NET class XmlConvert provides Xml decoding and encoding methods.
-	// The ClrToXmlType method converts the ClrType to a XSD datatype.
-	
+    // The standard .NET class XmlConvert provides Xml decoding and encoding methods.
+    // The ClrToXmlType method converts the ClrType to a XSD datatype.
+    
     attribute1.Value = System.Xml.XmlConvert.ToString(DateTime.Now, System.Xml.XmlDateTimeSerializationMode.Local);
     attribute1.AttributeDataType = AttributeTypeType.ClrToXmlType(typeof(DateTime));
 
     // Attributes provide 'AttributeValue'- property (also 'DefaultAttributeValue')
     // This property selects the correct xml encoding and decoding, depending of the value type.
-	
+    
     attribute1.AttributeValue = DateTime.Now;
     attribute1.DefaultAttributeValue = DateTime.MinValue;
 }
