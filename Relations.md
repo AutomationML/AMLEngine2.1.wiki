@@ -22,15 +22,15 @@ void CreateSystemUnitClassInstance()
     var instanceHierarchy = document.CAEXFile.InstanceHierarchy.Append("iH1");
     var systemUnitClassLib = document.CAEXFile.SystemUnitClassLib.Append("sLib1");
 	
-	// Adding a new SystemUnitClass to the SystemUnitClassLib.
+    // Adding a new SystemUnitClass to the SystemUnitClassLib.
     var systemUnitClass = systemUnitClassLib.SystemUnitClass.Append("sCl");
 
     // Insertion of a new class instance (InternalElement) in the InstanceHierarchy
     var internalElement = instanceHierarchy.Insert ( systemUnitClass.CreateClassInstance() );
 	
-	// The class-instance relation is saved in the InternalElement
-	// Assert.AreEqual (internalElement.SystemUnitClass, systemUnitClass)
-	// Assert.AreEqual (internalElement.RefBaseSystemUnitPath, systemUnitClass.CAEXPath())
+    // The class-instance relation is saved in the InternalElement
+    // Assert.AreEqual (internalElement.SystemUnitClass, systemUnitClass)
+    // Assert.AreEqual (internalElement.RefBaseSystemUnitPath, systemUnitClass.CAEXPath())
 }
 ```
 
@@ -48,15 +48,15 @@ void CreateICClassInstance(InternalElementType internalElement)
     var document = internalElement.CAEXDocument;
     var interfaceClassLib = document.CAEXFile.InterfaceClassLib.Append("iLib");
    	
-	// Adding a new InterfaceClass to the InterfaceClassLib
+    // Adding a new InterfaceClass to the InterfaceClassLib
     var interfaceClass = interfaceClassLib.InterfaceClass.Append("iClass");
 
     // insert a new class instance (ExternalInterface) to the internalElement
     var externalInterface = internalElement.Insert ( interfaceClass.CreateClassInstance() );
 	
-	// The class-instance relation is saved in the ExternalInterface
-	// Assert.AreEqual (externalInterface.InterfaceClass, interfaceClass)
-	// Assert.AreEqual (externalInterface.RefBaseClassPath, interfaceClass.CAEXPath())
+    // The class-instance relation is saved in the ExternalInterface
+    // Assert.AreEqual (externalInterface.InterfaceClass, interfaceClass)
+    // Assert.AreEqual (externalInterface.RefBaseClassPath, interfaceClass.CAEXPath())
 }
 ```
 

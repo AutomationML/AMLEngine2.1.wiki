@@ -139,7 +139,7 @@ void InsertElements(CAEXDocument document)
     var attribute = suc1.Attribute.Append("attribute1");
 
     // insert an element copy to the class; the element is automatically
-    // appended to the InternalElement collection of the class.
+    // inserted as the last element in the InternalElement collection of the class.
     suc1.Insert(element.Copy(), asFirst: false);
 
     // inserts a copy of the element after the element.
@@ -149,7 +149,8 @@ void InsertElements(CAEXDocument document)
     // (it becomes the 2nd. element in the collection)
     suc1.InternalElement.InsertAt(1, (InternalElementType)element.Copy());
 
-    // inserts an attribute copy at the first position
+    // inserts an attribute copy at the first position; the element is automatically
+    // inserted in the Attribute collection of the class.
     suc1.Insert(attribute.Copy(), asFirst: true);
 }      
 
