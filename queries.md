@@ -1,6 +1,6 @@
 ## Query Examples
 
-This topic contains the following sections:
+This topic contains the following examples:
 <ul>
 <li><a href="#service-registration">Service registration</a></li>
 <li><a href="#basic-queries">Basic queries</a></li>
