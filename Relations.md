@@ -9,7 +9,7 @@ In AutomationML, the CAEX elements _SystemUnitFamilyType_, _InterfaceFamilyType_
 
 #### 1. **InternalElement** creation by class instantiation.
 
-**InternalElements** can be created by instantiation of **SystemUnitFamilyType** elements.
+_InternalElementType_ objects (called **InternalElements**) can be created by instantiation of _SystemUnitFamilyType_ objects.
 
 ![](images/RelationsSUC.png)
 
@@ -36,7 +36,7 @@ void CreateSystemUnitClassInstance()
 
 #### 2. **ExternalInterface** creation by class instantiation.
 
-**ExternalInterface** elements can be created by instantiation of **InterfaceFamilyType** elements.
+_ExternalInterfaceType_ objects (called **ExternalInterfaces**) can be created by instantiation of _InterfaceFamilyType_ objects.
 
 ![](images/RelationsIC.png)
 
@@ -62,13 +62,13 @@ void CreateICClassInstance(InternalElementType internalElement)
 
 #### 3. RoleRequirement creation by class instantiation.
 
-RoleRequirement elements can be created by instantiation of RoleFamilyType elements.
+_RoleRequirementType_ objects (called **RoleRequirements**) can be created by instantiation of _RoleFamilyType_ objects.
 
 ![](images/RelationsRC.png)
 
 #### 4. AttributeType creation by class instantiation.
 
-**AttributeType** elements can be created by instantiation of **AttributeFamilyType** elements.
+_AttributeType_ objects (called **Attributes**) can be created by instantiation of _AttributeFamilyType_ objects.
 
 ![](images/ATRelation.png)
 
@@ -78,7 +78,9 @@ RoleRequirement elements can be created by instantiation of RoleFamilyType eleme
 
 ## Working with Instance to Instance Relations
 
-#### 1. Creation of instance to instance relations with InternalLinks
+#### 1. Creation of instance to instance relations with **InternalLinks**.
+
+_InternalLinkType_ objects (called **InternalLinks**) relate two InternalElements. The linkage uses ExternalInterfaces, attached to the InternalElements.
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -108,6 +110,9 @@ var relation = InternalLinkType.New_InternalLink (internalElementA.ExternalInter
 // relation.BInterface = internalElementB.ExternalInterface["b"];
 ```
 #### 8. Creation of class to class relations using AutomationML Base Classes
+
+Class to class relations define inheritance relationships between a base class and its derived subclass. 
+Relationships are only defined between classes of the same type, which are _RoleFamilyType_, _SystemUnitFamilyType_, _InterfaceFamilyType_ and _AttributeFamilyType_.
 
 #### See Also
 
