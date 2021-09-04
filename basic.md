@@ -96,7 +96,7 @@ foreach (var instanceHierary in document.CaexFile.InstanceHierarchy)
 
 #### 6. Copying Elements
 
-When CAEX Elements are copied you can decide to automatically assign new IDs to the copied elements. If the copied structure contains ID references, then these references will also get updated. When classes are copied, it is possible to copy the class either with or without all its subclasses. 
+When CAEX Elements are copied you can decide to automatically assign new IDs to the copied elements. If the copied structure contains ID references, then these references will also get updated. When classes are copied, it is possible to copy the class either with or without all its contained child classes. 
 
 ``` C#
 using Aml.Engine.CAEX;
