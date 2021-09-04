@@ -126,7 +126,7 @@ void CopyElements(CAEXDocument document)
 
 #### 7. Insertion of Elements
 
-The CAEX Class model defines various element sequences where you can insert new elements. You need not to know the appropriate sequence for an element, the AML Engine always selects the correct sequence on insertion requests. 
+The CAEX Class model defines various element sequences where you can insert new elements. You need not to know the appropriate sequence for an element, the **AMLEngine** always selects the correct sequence on insertion requests. 
 
 ``` C#
 using Aml.Engine.CAEX;
