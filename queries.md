@@ -213,7 +213,7 @@ IEnumerable<ExternalInterfaceType> GetAllRelatedExternalInterfaces(ExternalInter
 
 #### Other Resources
 
-- [Basic examples](basic.md)
-- [Document validation](validation.md)
-- [Advanced document processing using services](service.md)
+- [basic]
+- [validation]
+- [service]
 
