@@ -116,7 +116,7 @@ void ImportLibraries (CAEXDocument sourceDocument, CAEXDocument targetDocument)
 
 #### 4. Export libraries form a source into a target document (Splitting)
 
-Specific features like splitting a document are provided by dedicated services, implemented in the **Aml.Engine.Services** namespace. Libraries in CAEX implement the **ISplitPoint** Interface and are suitable for split operations. **SplitPoints** can be defined for **InternalElementType** objects, too. Exporting libraries using a Split service ensures, that remaining references to the exported library from the source document are rebuild, according to  the alias referencing scheme.
+Specific features like splitting a document are provided by dedicated services, implemented in the **Aml.Engine.Services** namespace. Libraries in CAEX implement the **ISplitPoint** Interface and are suitable for split operations. **SplitPoints** can be defined for _InternalElementType_ objects, too. Exporting libraries using a Split service ensures, that remaining references to the exported library from the source document are rebuild, according to  the alias referencing scheme.
 
 
 
