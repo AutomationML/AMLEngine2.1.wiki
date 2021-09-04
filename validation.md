@@ -1,6 +1,6 @@
 # Document Validation
 
-This topic contains the following sections:
+This topic contains the following examples:
 <ul>
 <li><a href="#validating-a-document">Validating a document</a></li>
 <li><a href="#repair-a-validated-document">Repair a validated document</a></li>    
@@ -8,7 +8,7 @@ This topic contains the following sections:
 <li><a href="#see-also">See Also</a></li>
 </ul>
 
-To validate a document, a service, which implements the [IValidator](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services.Interfaces/IValidator_1/README.md) interface has to be used. The **Aml.Engine** currently contains one implementation of this interface, the [ValidatorService](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidatorService/README.md). If validation issues are detected, also possible repair options are included in the validation result. See the [ValidationElement](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationElement/README.md) class, which information is included in the validation result.
+To validate a document, a service, which implements the [IValidator](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IValidator_1/README.md) interface has to be used. The **Aml.Engine** currently contains one implementation of this interface, the [ValidatorService](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidatorService/README.md). If validation issues are detected, also possible repair options are included in the validation result. See the [ValidationElement](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationElement/README.md) class, which information is included in the validation result.
 
 ## Validating a document
 
@@ -111,13 +111,5 @@ void ValidateName (CAEXDocument document)
 ## See Also
 
 #### Reference
-- [NameValidation](wiki/Aml.Engine.Services/ValidatorService/NameValidation.md)
-- [UniqueNameService](Aml.Engine.Services/UniqueNameService/README.md)
-
-
-#### Other Resources
-
-- [Basic examples](basic.md)
-- [Query service](queries.md)
-- [Advanced document processing using services](service.md)
-
+- [NameValidation](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/ValidatorService/NameValidation.md)
+- [UniqueNameService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/UniqueNameService/README.md)
