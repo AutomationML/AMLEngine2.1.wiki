@@ -17,7 +17,8 @@ using Aml.Engine.AmlObjects;
 // loading from a file
 var document = CAEXDocument.LoadFromFile ("myFile.aml");
 
-// loading a stream from an AutomationML container
+// loading an AutomationML container from a file and the contained root
+// AutomaitonML document from the container stream.
 var container = new AutomationMLContainer ("myContainer.amlx");
 var rootDocument = CAEXDocument.LoadFromStream ( container.RootDocumentStream());
 ```
