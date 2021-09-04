@@ -9,14 +9,14 @@ This topic contains the following sections:
 <li><a href="#query-instance-to-instance-relations">Query instance to instance relations</a></li>
 </ul>
 
-Queries are often applied to get specific information from an AML document which cannot be supplied by a class member or a property. The Aml.Engine supports queries with the provision of a query service interface. The Aml.Engine contains two implementation of the query service interface [IQuery](Aml.Engine.Services.Interfaces/IQuery/README.md). The main purpose of the Query service is it, to find related objects (Class to Class, Instance to Class and Instance to Instance relations).
+Queries are often applied to get specific information from an AML document which cannot be supplied by a class member or a property. The Aml.Engine supports queries with the provision of a query service interface. The Aml.Engine contains two implementation of the query service interface [IQuery](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IQuery/README.md). The main purpose of the Query service is it, to find related objects (Class to Class, Instance to Class and Instance to Instance relations).
 
 
-The IQuery implementation [QueryService](Aml.Engine.Services/QueryService/README.md) is the registered default query service. The implementation is based on System.Xml.Linq integrated Query language. The second alternative implementation [LookupService](Aml.Engine.Services/LookupService/README.md) uses lookup tables and indexed based access to query objects. This service performs faster in most queries but needs additional memory space and an initialization phase to build the lookup tables. The tables are automatically updated when the AML document is modified.
+The IQuery implementation [QueryService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/QueryService/README.md) is the registered default query service. The implementation is based on System.Xml.Linq integrated Query language. The second alternative implementation [LookupService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/LookupService/README.md) uses lookup tables and indexed based access to query objects. This service performs faster in most queries but needs additional memory space and an initialization phase to build the lookup tables. The tables are automatically updated when the AML document is modified.
 
 
 The default System.Xml.Linq based Query service is initially activated. To access this service, 
-the static property [QueryService](Aml.Engine.Services/ServiceLocator/QueryService.md) can be used. To use the table based LookupService, the registration method of the LookupService shall be called first. The registraton of the alternative Query service deactivates the default Query service.
+the static property [QueryService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/ServiceLocator/QueryService.md) can be used. To use the table based LookupService, the registration method of the LookupService shall be called first. The registraton of the alternative Query service deactivates the default Query service.
 
 
 ## Service registration
