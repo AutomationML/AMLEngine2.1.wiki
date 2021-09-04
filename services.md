@@ -4,7 +4,7 @@ These code examples explain the application of services from the Aml.Engine.
 
 
 ### Advanced AML document processing using services.
-#### 1. Registration of a [LookupService](Aml.Engine.Services/LookupService/README.md) to locate CAEX objects by ID
+#### 1. Registration of a [LookupService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/LookupService/README.md) to locate CAEX objects by ID
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -32,7 +32,7 @@ var interfaceClass = document.FindByPath (AutomationMLInterfaceClassLib.Interloc
 ```
 ​      
 
-#### 2. Transformation of an AML document to a different CAEX version using the [CAEXSchemaTransformer](Aml.Engine.Services/CAEXSchemaTransformer/README.md).
+#### 2. Transformation of an AML document to a different CAEX version using the [CAEXSchemaTransformer](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/CAEXSchemaTransformer/README.md).
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -58,8 +58,3 @@ if (newDocV3.Validate (out var message))
 else
 	Console.Writeline ("Transformation failed! See the returned message for details.");
 ```
-## See Also
-#### Other Resources
-- [Basic examples](basic.md)
-- [Query service](queries.md)
-- [Document validation](validation.md)
