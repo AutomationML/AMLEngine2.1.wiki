@@ -1,11 +1,11 @@
 # Basic code examples
 
 These code examples show basic principles for AutomationML application development using the **AMLEngine**. 
-The CAEX classes, used in the examples, are shown in the diagram. The CAEX Classes are all defined in the [Aml.Engine.CAEX](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/README.md) namespace.
+The CAEX classes, used in the examples, are shown in the diagram. The CAEX Classes are all defined in the [Aml.Engine.CAEX](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/README.md) namespace. The class diagram below  only shows the top level classes which are needed to model an automation system topology.
 
 ![](images/CLMain.png)
 
-The [CAEXDocument](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/CAEXDocument/README.md) represents the base class for creating and processing AutomationML documents. There are various loading methods for processing existing documents. The most common is loading a document from a file. Other loading methods exist for streams or strings.
+The [CAEXDocument](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/CAEXDocument/README.md) represents the base class for creating and processing AutomationML documents. There are various loading methods for processing existing documents. The most common is loading a document from a file. Other loading methods exist for byte arrays, streams or strings.
 Loading a document from a stream is required for processing packed documents of an [AutomationML container](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLContainer/README.md).
 
 #### 1. Loading a Document
