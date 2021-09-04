@@ -199,21 +199,13 @@ IEnumerable<ExternalInterfaceType> GetAllRelatedExternalInterfaces(ExternalInter
 #### Reference
 
 
-- [FindByID](Aml.Engine.Services.Interfaces/IQuery/FindByID.md)
-- [FindByID Extension](Aml.Engine.CAEX.Extensions/CAEXDocumentExtensions/FindByID.md)
-- [FindByPath](Aml.Engine.Services.Interfaces/IQuery/FindByPath.md)
-- [FindByPath Extension](Aml.Engine.CAEX.Extensions/CAEXDocumentExtensions/FindByPath.md)
-- [AllClassReferences](Aml.Engine.Services.Interfaces/IQuery/AllClassReferences.md)
-- [AllClassReferencesDeep](Aml.Engine.Services.Interfaces/IQuery/AllClassReferencesDeep.md)
-- [ExternalDataConnector Class](Aml.Engine.AmlObjects/AutomationMLInterfaceClassLib/ExternalDataConnector.md)
-- [InternalLinksToInterface Query Result](Aml.Engine.Services/QueryResult/InternalLinksToInterface.md)
-- [InternalLinksToInterface](Aml.Engine.Services.Interfaces/IQuery/InternalLinksToInterface.md)
-
-
-
-#### Other Resources
-
-- [basic]
-- [validation]
-- [service]
+- [FindByID](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IQuery/FindByID.md)
+- [FindByID Extension](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX.Extensions/CAEXDocumentExtensions/FindByID.md)
+- [FindByPath](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IQuery/FindByPath.md)
+- [FindByPath Extension](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX.Extensions/CAEXDocumentExtensions/FindByPath.md)
+- [AllClassReferences](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IQuery/AllClassReferences.md)
+- [AllClassReferencesDeep](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IQuery/AllClassReferencesDeep.md)
+- [ExternalDataConnector Class](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLInterfaceClassLib/ExternalDataConnector.md)
+- [InternalLinksToInterface Query Result](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/QueryResult/InternalLinksToInterface.md)
+- [InternalLinksToInterface](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IQuery/InternalLinksToInterface.md)
 
