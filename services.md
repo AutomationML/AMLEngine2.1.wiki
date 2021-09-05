@@ -66,9 +66,9 @@ CAEXSchemaTransformer.UnRegister();
 
 // validate the document according to the assigned CAEX version
 if (newDocV3.Validate (out var message))
-	Console.Writeline ("Transformation success!");
+    Console.Writeline ("Transformation success!");
 else
-	Console.Writeline ("Transformation failed! See the returned message for details.");
+    Console.Writeline ("Transformation failed! See the returned message for details.");
 ```
 
 **Reference**
