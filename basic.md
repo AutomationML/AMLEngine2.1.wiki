@@ -2,7 +2,7 @@
 
 This topic contains the following examples:
 <ul>
-<li><a href="#Loading-a-Document">Loading a Document</a></li>
+<li><a href="#loading-a-document">Loading a Document</a></li>
 <li><a href="#Saving-a-Document">Saving a Document</a></li>    
 <li><a href="#Creation-of-a-CAEX-document-with-Internal-Elements">Creation of a CAEX document</a></li>
 <li><a href="#Accessing-properties-using-Indexers">Accessing properties using Indexers</a></li>
@@ -20,7 +20,7 @@ The class diagram below  only shows the top level classes used in the examples a
 The [CAEXDocument](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/CAEXDocument/README.md) represents the base class for creating and processing AutomationML documents. There are various loading methods for processing existing documents. The most common is loading a document from a file. Other loading methods exist for byte arrays, streams or strings.
 Loading a document from a stream is required for processing packed documents of an [AutomationML container](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLContainer/README.md).
 
-#### 1. Loading a Document
+### Loading a Document
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -37,7 +37,7 @@ var rootDocument = CAEXDocument.LoadFromStream ( container.RootDocumentStream())
 
 [Back to the Top](#Basic-code-examples)
 
-#### 2. Saving a Document
+### Saving a Document
 
 CAEX documents can be saved as a file, a stream or a string.
 
@@ -50,7 +50,7 @@ CAEXDocument.SaveToFile ("myFile.aml", true);
 
 [Back to the Top](#Basic-code-examples)
 
-#### 3. Creation of a CAEX document with Internal Elements
+### Creation of a CAEX document with Internal Elements
 
 With the introduction of CAEX version 3.0, CAEX documents can be created in different versions. The standard, without explicit version specification, is the use of CAEX 3.0.
 
@@ -71,7 +71,7 @@ var document2 = CAEXDocument.New_Document (CAEXSchema.CAEX2_15);
 
 [Back to the Top](#Basic-code-examples)
 
-#### 4. Accessing properties using Indexers
+### Accessing properties using Indexers
 
 There are index based access methods to get a specific element in a sequence. In most sequences in CAEX, name uniqueness is required. The element name can therefore be used as an index. Another index used is a name-value pair, the name denotes a property of an element and the value denotes the property value.
 
@@ -94,7 +94,7 @@ myIH = document.CAEXFile.InstanceHierarchy[(Name:"Version", Value:"1.0")];
 
 [Back to the Top](#Basic-code-examples)
 
-#### 5. Traversing an Instance Hierarchy
+### Traversing an Instance Hierarchy
 
 The most common way to process elements is to search the element hierarchy. The direct children of an element can be searched or all descendants of an element or all descendants with certain properties.
 
@@ -115,7 +115,7 @@ foreach (var instanceHierary in document.CaexFile.InstanceHierarchy)
 
 [Back to the Top](#Basic-code-examples)
 
-#### 6. Copying Elements
+### Copying Elements
 
 When CAEX Elements are copied you can decide to automatically assign new IDs to the copied elements. If the copied structure contains ID references, then these references will also get updated. When classes are copied, it is possible to copy the class either with or without all its contained child classes. 
 
@@ -147,7 +147,7 @@ void CopyElements(CAEXDocument document)
 
 [Back to the Top](#Basic-code-examples)
 
-#### 7. Insertion of Elements
+### Insertion of Elements
 
 The CAEX Class model defines various element sequences where you can insert new elements. You need not to know the appropriate sequence for an element, the **AMLEngine** always selects the correct sequence on insertion requests. 
 
@@ -182,7 +182,7 @@ void InsertElements(CAEXDocument document)
 
 [Back to the Top](#Basic-code-examples)
 
-#### 8. Removal of Elements
+### Removal of Elements
 
 When elements are removed from a document it is possible for specific elements to also remove all remaining references to the element. 
 
