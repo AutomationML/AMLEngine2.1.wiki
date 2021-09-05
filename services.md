@@ -1,10 +1,13 @@
 # Advanced document processing using services
 
-These code examples explain the application of services from the Aml.Engine.
+These code examples explain the application of services from the **AMLEngine**. The topic contains the following examples:
+<ul>
+<li><a href="#Finding-objects-via-a-query-service">Finding objects via a query service</a></li>
+<li><a href="#Schema-Transformation-of-an-AML-document">Schema Transformation of an AML document</a></li>
+</ul>
 
 
-### Advanced AML document processing using services.
-#### 1. Registration of a [LookupService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/LookupService/README.md) to locate CAEX objects by ID
+### Finding objects via a query service
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -20,19 +23,27 @@ AutomationMLInterfaceClassLibType.InterfaceClassLib(document);
 // Locate a specific interface class from that library using the default query service.
 var interfaceClass = document.FindByPath (AutomationMLInterfaceClassLib.InterlockingVariableInterface);
 
-// Use the Lookup service for the same query
+// Use the Lookup service, which is an alternative query service, for the same query
 LookupService.Register();
 
 // After registration of the Lookup service, all queries are automatically 
-// transferred to the Lookup service.
+// transferred to the Lookup service. 
 // There is no need to change any method calls. The Lookup service performs faster but needs additional
-// memory space to maintain the lookup tables.
+// memory space to maintain the lookup tables. The tables are updated automatically, whenever the content
+// of the document changes.
 
 var interfaceClass = document.FindByPath (AutomationMLInterfaceClassLib.InterlockingVariableInterface);
 ```
-​      
+​  
 
-#### 2. Transformation of an AML document to a different CAEX version using the [CAEXSchemaTransformer](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/CAEXSchemaTransformer/README.md).
+**Reference**
+[LookupService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/LookupService/README.md)
+
+[Back To Top](#Advanced-document-processing-using-services)    
+
+### Schema Transformation of an AML document
+
+Schema Transformation are performed using a service that allows to upgrade an AutomationML document, which is based on the CAEX Schema version 2.15 to version 3.0. A downgrade from CAEX version 3.0 to version 2.15 is also possible. Upgrades are performed without losing any information whereas a downgrade cannot always take place without loss of information.
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -58,3 +69,9 @@ if (newDocV3.Validate (out var message))
 else
 	Console.Writeline ("Transformation failed! See the returned message for details.");
 ```
+
+**Reference**
+[CAEXSchemaTransformer](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/CAEXSchemaTransformer/README.md)
+
+
+[Back To Top](#Advanced-document-processing-using-services)

@@ -158,7 +158,7 @@ void methodWithClassPath ()
 }
 ```
 
-** References
+**References**
 
 - [IClassWithBaseClassReference](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/IClassWithBaseClassReference/README.md/)
 - [BaseClass](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/InterfaceFamilyType/BaseClass.md/), 
