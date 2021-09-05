@@ -17,29 +17,90 @@ In AutomationML, the CAEX elements _SystemUnitFamilyType_, _InterfaceFamilyType_
 
 ### **InternalElement** creation by class instantiation
 
-_InternalElementType_ objects (called **InternalElements**) can be created by instantiation of _SystemUnitFamilyType_ objects.
+_InternalElementType_ objects (called **InternalElements**) can be created by instantiation of _SystemUnitFamilyType_ objects. A class instance always contains all elements of the class and a reference back to the original class. 
 
 ![](images/RelationsSUC.png)
 
 ``` C#
 using Aml.Engine.CAEX;
 
-void CreateSystemUnitClassInstance()
+void CreateSystemUnitClassInstance(CAEXDocument document)
 {
-    var document = CAEXDocument.New_Document ();
-    var instanceHierarchy = document.CAEXFile.InstanceHierarchy.Append("iH1");
-    var systemUnitClassLib = document.CAEXFile.SystemUnitClassLib.Append("sLib1");
-	
-    // Adding a new SystemUnitClass to the SystemUnitClassLib.
-    var systemUnitClass = systemUnitClassLib.SystemUnitClass.Append("sCl");
+    // add a new engineering project as an Instance Hierarchy and a SystemUnitClass Library
+    // which provides devices to be used in the project
+    var engineeringProject = document.CAEXFile.InstanceHierarchy.Append("EngineeringProject");
+    var devices = document.CAEXFile.SystemUnitClassLib.Append("Devices");
+
+    // Adding a Product as a new SystemUnitClass to the SystemUnitClassLib 
+    var motionController = devices.SystemUnitClass.Append("ControllerS400");
+    // the technical data of the product is provided by an ECLASS identifier
+    motionController.Attribute.Append("ECLASS").Value = "19234103";
 
     // Insertion of a new class instance (InternalElement) in the InstanceHierarchy
-    var internalElement = instanceHierarchy.Insert ( systemUnitClass.CreateClassInstance() );
-	
+    // The instance also contains the ECLASS attribute of the class
+    engineeringProject.Insert(motionController.CreateClassInstance());
+    var ctrl1 = engineeringProject.InternalElement[0];
+
     // The class-instance relation is saved in the InternalElement
-    // Assert.AreEqual (internalElement.SystemUnitClass, systemUnitClass)
-    // Assert.AreEqual (internalElement.RefBaseSystemUnitPath, systemUnitClass.CAEXPath())
+    Debug.Assert(ctrl1.SystemUnitClass.Equals(motionController));
+    Debug.Assert(ctrl1.RefBaseSystemUnitPath == motionController.CAEXPath());
+
+    // In this example, it might be better to read the attributes from an ECLASS catalog and
+    // not assign the ECLASS identifier to the instance
+    var ctrl2 = engineeringProject.InternalElement.Append("motionController");
+
+    static void AddECLASSAttributes(InternalElementType element, SystemUnitFamilyType eclass)
+    {
+        // add the class reference without any attributes
+        element.SystemUnitClass = eclass;
+        if (eclass.Attribute["ECLASS"].Value == "19234103")
+        {
+            // you need a ECLASS license to get the data, this is only an example
+            element.SetAttributeValue("MC_Power", 220.0);
+        }
+    }    
+    AddECLASSAttributes(ctrl2, motionController);
 }
+
+```
+
+The XML Text, created by this example is shown below. 
+
+``` Xml
+<?xml version="1.0"?>
+
+<CAEXFile xmlns="http://www.dke.de/CAEX" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+FileName="" SchemaVersion="3.0">
+<SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
+<SourceDocumentInformation LastWritingDateTime="2021-09-05T21:17:08.6325152+02:00"
+OriginVersion="" OriginID="" OriginName=""/>
+<InstanceHierarchy Name="EngineeringProject">
+<Version>0</Version>
+    <InternalElement Name="ControllerS400" 
+	RefBaseSystemUnitPath="Devices/ControllerS400" 
+	ID="9e4509fd-a7ed-486a-a1b0-5c3e1a0ef2e4">	
+        <Attribute Name="ECLASS">
+            <Value>19234103</Value>
+        </Attribute>
+    </InternalElement>
+    <InternalElement Name="motionController" 
+	RefBaseSystemUnitPath="Devices/ControllerS400" 
+	ID="19d14e6f-ced6-4c7b-a887-61fd34b8791e">
+        <Attribute Name="MC_Power" AttributeDataType="xs:double">
+            <Value>220</Value>
+        </Attribute>
+    </InternalElement>
+</InstanceHierarchy>
+
+<SystemUnitClassLib Name="Devices">
+<Version>0</Version>
+    <SystemUnitClass Name="ControllerS400" ID="11596537-28fc-4154-b72d-ec0572f9df15">
+        <Attribute Name="ECLASS">
+            <Value>19234103</Value>
+        </Attribute>
+    </SystemUnitClass>
+</SystemUnitClassLib>
+</CAEXFile>
 ```
 
 [Back To Top](#Managing-Relations-in-CAEX)
@@ -55,7 +116,7 @@ using Aml.Engine.CAEX;
 
 void CreateICClassInstance(InternalElementType internalElement)
 {
-    var document = internalElement.CAEXDocument;
+    var document = internalElement.New_CAEXDocument;
     var interfaceClassLib = document.CAEXFile.InterfaceClassLib.Append("iLib");
    	
     // Adding a new InterfaceClass to the InterfaceClassLib
@@ -75,8 +136,80 @@ void CreateICClassInstance(InternalElementType internalElement)
 ### RoleRequirement creation by class instantiation.
 
 _RoleRequirementType_ objects (called **RoleRequirements**) can be created by instantiation of _RoleFamilyType_ objects.
+RoleRequirements are attached to InternalElements to add a meaning to the element.
 
 ![](images/RelationsRC.png)
+
+``` C#
+void RoleInstantiation(CAEXDocument document)
+{
+    // adding a RoleClass library and a role class
+    var roleClassLib = document.CAEXFile.RoleClassLib.Append("AutomationRoleClasses");
+    var switchRole = roleClassLib.RoleClass.Append("Switch");
+
+    // adding attributes to the roleClass
+    switchRole.Attribute.Append("NumberOfPoles").AttributeDataType = 
+				AttributeTypeType.ClrToXmlType(typeof(int));
+    switchRole.Attribute.Append("NumberOfThrows").AttributeDataType = 
+				AttributeTypeType.ClrToXmlType(typeof(int));
+
+    // creating an Instance hierarchy and some instances of switches
+    var engineeringProject = document.CAEXFile.InstanceHierarchy.Append("EngineeringProject");
+    var pushButtonSwitch = engineeringProject.InternalElement.Append("pushButtonSwitch");
+
+    // make this element to a switch by insertion of a RoleClass instance
+    // the RoleClass instance is a RoleRequirement object which is inserted
+    // into the RoleRequirements colllection of the element. The role class attributes
+    // are copied to the created RoleRequirement object, too.
+    pushButtonSwitch.Insert(switchRole.CreateClassInstance());
+
+    // Alternate RoleClass assignment, here it is necessary to explicity request
+    // the creation of the attributes by setting the 'addInstance' parameter to 'true'.
+    // The 'addUnique' is set to false here, because the element contains this RoleClass
+    // assignment already. Multiple assignments of the same RoleClass are
+    // not excluded. The 'addSupportedRoleClass' is an obsolete parameter in CAEX 3.0 documents.
+	
+    pushButtonSwitch.AddRoleClassReference(switchRole, 
+        addSupportedRoleClass: false, addUnique: false, addInstance: true);
+
+    // if you want to copy the RoleClass attributes to the InternalElement
+    pushButtonSwitch.CopyAttributesFrom(switchRole, includingValues:false);
+}
+```
+The XML Text, created by this example is shown below. 
+
+``` Xml
+<?xml version="1.0"?>
+<CAEXFile xmlns="http://www.dke.de/CAEX" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" FileName="" SchemaVersion="3.0">
+<SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
+<SourceDocumentInformation LastWritingDateTime="2021-09-05T20:03:04.1021275+02:00" OriginVersion="" OriginID="" OriginName=""/>
+<InstanceHierarchy Name="EngineeringProject">
+<Version>0</Version>
+    <InternalElement Name="pushButtonSwitch" ID="6a80e7ab-7334-4629-809b-f4654aac959b">
+        <Attribute Name="NumberOfPoles" AttributeDataType="xs:int"/>
+        <Attribute Name="NumberOfThrows" AttributeDataType="xs:int"/>
+        <RoleRequirements RefBaseRoleClassPath="AutomationRoleClasses/Switch">
+            <Attribute Name="NumberOfPoles" AttributeDataType="xs:int"/>
+            <Attribute Name="NumberOfThrows" AttributeDataType="xs:int"/>
+        </RoleRequirements>
+        <RoleRequirements RefBaseRoleClassPath="AutomationRoleClasses/Switch">
+            <Attribute Name="NumberOfPoles" AttributeDataType="xs:int"/>
+            <Attribute Name="NumberOfThrows" AttributeDataType="xs:int"/>
+        </RoleRequirements>
+    </InternalElement>
+</InstanceHierarchy>
+
+<RoleClassLib Name="AutomationRoleClasses">
+<Version>0</Version>
+    <RoleClass Name="Switch">
+        <Attribute Name="NumberOfPoles" AttributeDataType="xs:int"/>
+        <Attribute Name="NumberOfThrows" AttributeDataType="xs:int"/>
+    </RoleClass>
+</RoleClassLib>
+</CAEXFile>
+```
+
+[Back To Top](#Managing-Relations-in-CAEX)
 
 ### Attribute creation by class instantiation
 
@@ -97,7 +230,7 @@ _InternalLinkType_ objects (called **InternalLinks**) relate two InternalElement
 ``` C#
 using Aml.Engine.CAEX;
 
-var document = CAEXDocument.New_Document ();
+var document = CAEXDocument.New_CAEXDocument ();
 var instanceHierarchy = document.CAEXFile.InstanceHierarchy.Append("instanceHierarchy");
 var interfaceClassLib = document.CAEXFile.InterfaceClassLib.Append("interfaceClassLib");
 var interfaceClass = interfaceClassLib.InterfaceClass.Append("interfaceClass");
@@ -134,7 +267,7 @@ Relationships are only defined between classes of the same type, which are _Role
 using Aml.Engine.CAEX;
 using Aml.Engine.AmlObjects;
 
-var document = CAEXDocument.New_Document ();
+var document = CAEXDocument.New_CAEXDocument ();
 
 // the first solution shows an implementation, which uses existing libraries and classes
 void methodWithClasses ()
