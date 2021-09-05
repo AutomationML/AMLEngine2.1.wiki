@@ -1,7 +1,19 @@
 # Basic code examples
 
+This topic contains the following examples:
+<ul>
+<li><a href="#Loading-a-Document">Loading a Document</a></li>
+<li><a href="#Saving-a-Document">Saving a Document</a></li>    
+<li><a href="#Creation-of-a-CAEX-document-with-Internal-Elements">Creation of a CAEX document</a></li>
+<li><a href="#Accessing-properties-using-Indexers">Accessing properties using Indexers</a></li>
+<li><a href="#Traversing-an-Instance-Hierarchy">Traversing an Instance Hierarchy</a></li>
+<li><a href="#Copying-Elements">Copying Elements</a></li>
+<li><a href="#Insertion-of-Elements">Insertion of Elements</a></li>
+<li><a href="#Removal-of-Elements">Removal of Elements</a></li>
+</ul>
+
 These code examples show basic principles for AutomationML application development using the **AMLEngine**. 
-The CAEX classes, used in the examples, are shown in the diagram. The CAEX Classes are all defined in the [Aml.Engine.CAEX](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/README.md) namespace. The class diagram below  only shows the top level classes which are needed to model an automation system topology.
+The class diagram below  only shows the top level classes used in the examples and which are needed to model an automation system topology. The CAEX Classes are all defined in the [Aml.Engine.CAEX](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/README.md) namespace. 
 
 ![](images/CLMain.png)
 
@@ -23,6 +35,7 @@ var container = new AutomationMLContainer ("myContainer.amlx");
 var rootDocument = CAEXDocument.LoadFromStream ( container.RootDocumentStream());
 ```
 
+[Back to the Top](#Basic-code-examples)
 
 #### 2. Saving a Document
 
@@ -35,7 +48,9 @@ using Aml.Engine.CAEX;
 CAEXDocument.SaveToFile ("myFile.aml", true);
 ```
 
-#### 3. Creation of a new CAEX document and adding Internal Elements
+[Back to the Top](#Basic-code-examples)
+
+#### 3. Creation of a CAEX document with Internal Elements
 
 With the introduction of CAEX version 3.0, CAEX documents can be created in different versions. The standard, without explicit version specification, is the use of CAEX 3.0.
 
@@ -53,6 +68,8 @@ var myIE = myIH.InternalElement.Append("myIE");
 var document2 = CAEXDocument.New_Document (CAEXSchema.CAEX2_15);
 
 ```
+
+[Back to the Top](#Basic-code-examples)
 
 #### 4. Accessing properties using Indexers
 
@@ -75,7 +92,9 @@ myIH = document.CAEXFile.InstanceHierarchy["myIH"];
 myIH = document.CAEXFile.InstanceHierarchy[(Name:"Version", Value:"1.0")];
 ```
 
-#### 5. Traversing the Instances of a Document
+[Back to the Top](#Basic-code-examples)
+
+#### 5. Traversing an Instance Hierarchy
 
 The most common way to process elements is to search the element hierarchy. The direct children of an element can be searched or all descendants of an element or all descendants with certain properties.
 
@@ -93,6 +112,8 @@ foreach (var instanceHierary in document.CaexFile.InstanceHierarchy)
     }
 }
 ```
+
+[Back to the Top](#Basic-code-examples)
 
 #### 6. Copying Elements
 
@@ -123,6 +144,8 @@ void CopyElements(CAEXDocument document)
 }        
 
 ```
+
+[Back to the Top](#Basic-code-examples)
 
 #### 7. Insertion of Elements
 
@@ -157,6 +180,8 @@ void InsertElements(CAEXDocument document)
 
 ```
 
+[Back to the Top](#Basic-code-examples)
+
 #### 8. Removal of Elements
 
 When elements are removed from a document it is possible for specific elements to also remove all remaining references to the element. 
@@ -189,6 +214,7 @@ void RemoveElements(CAEXDocument document)
     suc3.Remove(removeRelations:false);
 }
  
-
 ```
 
+
+[Back to the Top](#Basic-code-examples)
