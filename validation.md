@@ -10,7 +10,7 @@ This topic contains the following examples:
 
 To validate a document, a service, which implements the [IValidator](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IValidator_1/README.md) interface has to be used. The **Aml.Engine** currently contains one implementation of this interface, the [ValidatorService](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidatorService/README.md). If validation issues are detected, also possible repair options are included in the validation result. See the [ValidationElement](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationElement/README.md) class, which information is included in the validation result.
 
-## Validating a document
+### Validating a document
 
 This example show, how a document can be validated and how the obtained result can be read using extension methods, defined in [ValidationResults](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationResults/README.md).
 
@@ -41,7 +41,7 @@ void ValidateDocument (CAEXDocument document)
 
 [Back to the Top](#Document-Validation)
 
-## Repair a validated document
+### Repair a validated document
 
 This example is about repair IDs in a validated document.
 
@@ -71,7 +71,7 @@ void ValidateDocument (CAEXDocument document)
 
 [Back to the Top](#Document-Validation)
 
-## Validation of Names and IDs
+### Validation of Names and IDs
 
 These examples explain, how to validate a single ID or Name which should be assigned to an element.
 
@@ -110,6 +110,6 @@ void ValidateName (CAEXDocument document)
 
 ## See Also
 
-#### Reference
+### Reference
 - [NameValidation](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/ValidatorService/NameValidation.md)
 - [UniqueNameService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/UniqueNameService/README.md)

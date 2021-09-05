@@ -1,12 +1,19 @@
 # Working with Inheritance Relations in CAEX
 
+This topic contains the following examples:
+<ul>
+<li><a href="#Inheritance-of-SystemUnitClasses">Inheritance of SystemUnitClasses</a></li>
+<li><a href="#Overriding-inherited-elements">Overriding inherited elements</a></li>    
+<li><a href="#Inheritance-relations-in-role-references">Inheritance relations in role references</a></li>
+</ul>
+
 Inheritance Relations exist between classes. A Subclass inherits properties from its base class.
 
 ![](images/Inheritance.png)
 
 The programming examples show how to create inheritance relations between classes and how to use inheritance relations to interpret the meaning of AutomationML objects.
 
-1. #### Inheritance of SystemUnitClasses
+### Inheritance of SystemUnitClasses
 
 Inheritance of classes can ce defined for _SystemUnitFamilyType_-, _RoleFamilyType_-, _InterfaceFamilyType_- and _AttributeFamilyType_- elements. This example defines _SystemUnitClass_ inheritance, other classes can be treated in the same way.
 
@@ -45,8 +52,9 @@ void CreateSystemUnitClassInheritance (CAEXDocument document)
 
 ![](images/Slib.png)
 
+[Back to the Top](#Working-with-Inheritance-Relations-in-CAEX)
 
-2. #### Overriding inherited elements
+### Overriding inherited elements
 
 Inherited elements defined in base classes like _AttributeType_- _InternalElementType_- or _ExternalInterfaceType_- elements can be overriden (modified or deleted) in sub-classes.
 
@@ -88,8 +96,9 @@ void CreateOverridenAttributes(CAEXDocument document)
 
 ![](images/Slib2.png)
 
+[Back to the Top](#Working-with-Inheritance-Relations-in-CAEX)
 
-3. #### Processing inheritance relations in role references
+### Inheritance relations in role references
 
 Role references can be added to _SystemUnitFamilyType_ objects and _InternalElement_ objects. In this example, role references of a _SystemUnitClass_ are checked, if specific _RoleClasses_ are supported, where the _RoleClasses_ build an inheritance tree.
 
@@ -133,3 +142,6 @@ void CheckRoleReference (CAEXDocument document)
 ```
 
 ![](images/roleRef.png)
+
+
+[Back to the Top](#Working-with-Inheritance-Relations-in-CAEX)

@@ -2,7 +2,7 @@
 
 These examples explain the use of **mirror** objects in AutomationML using the **AMLEngine**. Mirrors can be defined for _InternalElement_-, _ExternalInterface_- and _AttributeType_- objects. An element, refrenced by a mirror object is called **master**.
 
-#### 1. Attribute Mirrors
+### Attribute Mirrors
 
 Attribute mirrors are _AttributeType_ objects, referencing other _AttributeType_ objects.
 
@@ -52,3 +52,4 @@ void UsingAttributeMirrors(CAEXDocument document)
 ```
 
 
+[Back to the Top](#Mirror-examples)
