@@ -79,9 +79,9 @@ void ImportStandardLibraries (CAEXDocument document)
 
 
 **References**
-- [AutomationMLInterfaceClassLibType](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects\AutomationMLInterfaceClassLibType/README.md)
-- [AutomationMLBaseRoleClassLibType](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects\AutomationMLBaseRoleClassLibType/README.md)
-- [AutomationMLBaseAttributeTypeLibType](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects\AutomationMLBaseAttributeTypeLibType/README.md)
+- [AutomationMLInterfaceClassLibType](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLInterfaceClassLibType/README.md)
+- [AutomationMLBaseRoleClassLibType](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLBaseRoleClassLibType/README.md)
+- [AutomationMLBaseAttributeTypeLibType](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLBaseAttributeTypeLibType/README.md)
 
 
 [Back to the Top](#Working-with-libraries)
