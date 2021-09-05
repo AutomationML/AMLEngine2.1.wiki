@@ -37,7 +37,8 @@ var interfaceClass = document.FindByPath (AutomationMLInterfaceClassLib.Interloc
 ​  
 
 **Reference**
--[LookupService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/LookupService/README.md)
+
+[LookupService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/LookupService/README.md)
 
 [Back To Top](#Advanced-document-processing-using-services)    
 
@@ -71,7 +72,8 @@ else
 ```
 
 **Reference**
--[CAEXSchemaTransformer](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/CAEXSchemaTransformer/README.md)
+
+[CAEXSchemaTransformer](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/CAEXSchemaTransformer/README.md)
 
 
 [Back To Top](#Advanced-document-processing-using-services)
