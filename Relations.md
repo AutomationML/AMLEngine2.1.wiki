@@ -107,28 +107,92 @@ OriginVersion="" OriginID="" OriginName=""/>
 
 ### **ExternalInterface** creation by class instantiation
 
-_ExternalInterfaceType_ objects (called **ExternalInterfaces**) can be created by instantiation of _InterfaceFamilyType_ objects.
+_ExternalInterfaceType_ objects (called **ExternalInterfaces**) can be created by instantiation of _InterfaceFamilyType_ objects. ExternalInterfaces are needed to create instance to instance relatons.
 
 ![](images/RelationsIC.png)
 
 ``` C#
+using Aml.Engine.AmlObjects;
 using Aml.Engine.CAEX;
 
-void CreateICClassInstance(InternalElementType internalElement)
+void CreateInterfaceClassInstance(CAEXDocument document)
 {
-    var document = internalElement.New_CAEXDocument;
-    var interfaceClassLib = document.CAEXFile.InterfaceClassLib.Append("iLib");
-   	
-    // Adding a new InterfaceClass to the InterfaceClassLib
-    var interfaceClass = interfaceClassLib.InterfaceClass.Append("iClass");
+    // add a new logistic project as an Instance Hierarchy 
+    var logisticsProject = document.CAEXFile.InstanceHierarchy.Append("LogisticsProject");
 
-    // insert a new class instance (ExternalInterface) to the internalElement
-    var externalInterface = internalElement.Insert ( interfaceClass.CreateClassInstance() );
-	
-    // The class-instance relation is saved in the ExternalInterface
-    // Assert.AreEqual (externalInterface.InterfaceClass, interfaceClass)
-    // Assert.AreEqual (externalInterface.RefBaseClassPath, interfaceClass.CAEXPath())
+    // import the standard AutomationML Interfaceclass library into the document
+    var interfaceClassLib = AutomationMLInterfaceClassLibType.InterfaceClassLib(document);
+
+    // add a distributing switch to your project
+    var dswitch = logisticsProject.New_InternalElement("distributing switch");
+
+    // the switch should contain one input and two outputs
+    // the standard interface class 'order' is used to model the distribution
+    var order = document.FindByPath(AutomationMLInterfaceClassLib.Order) as InterfaceFamilyType;
+
+    if (order == null)
+    {
+        throw new Exception("The standard interface class 'Order' doesnot exist");
+    }
+
+    // create three new class instances (ExternalInterface),
+    // the instances contain the interface class attribute 'Direction'
+    var input = order.CreateClassInstance();
+    var out1 = order.CreateClassInstance();
+    var out2 = order.CreateClassInstance();
+
+    // the direction value is needed, because CAEX doesnot
+    // provide directed instance to instance relations
+    input.Attribute["Direction"].Value = "In";
+    out1.Attribute["Direction"].Value = "Out";
+    out2.Attribute["Direction"].Value = "Out";
+
+    // the direction attribute is defined in the standard attribute type library
+    // the possible values are defined in a nominal value constraint
+    // you can ensure, that the assigned values are in the nominal value collection
+    // see the attrubte examples in the wiki for details.
+
+    dswitch.Insert(input);
+    dswitch.Insert(out1, asFirst:false);
+    dswitch.Insert(out2, asFirst: false);
 }
+```
+
+The XML Text for the created Element instances is shown below. 
+
+``` Xml
+<?xml version="1.0"?>
+<CAEXFile xmlns="http://www.dke.de/CAEX" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+FileName="" SchemaVersion="3.0">
+<SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
+<SourceDocumentInformation LastWritingDateTime="2021-09-05T22:43:33.129284+02:00" 
+OriginVersion="" OriginID="" OriginName=""/>
+<InstanceHierarchy Name="LogisticsProject">
+<Version>0</Version>
+<InternalElement Name="distributing switch" ID="66a8be30-237c-4025-ae28-760efddf1b6a">
+    <ExternalInterface Name="Order" ID="8e85dc9a-a9a2-4b63-9659-a98f35e85d23" 
+	RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/Order">
+        <Attribute Name="Direction" RefAttributeType="AutomationMLBaseAttributeTypeLib/Direction" 
+		AttributeDataType="xs:string">
+            <Value>In</Value>
+        </Attribute>
+    </ExternalInterface>
+    <ExternalInterface Name="Order" ID="16849f1f-5cc0-4c14-b607-41356d8e90e8" 
+	RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/Order">
+        <Attribute Name="Direction" RefAttributeType="AutomationMLBaseAttributeTypeLib/Direction" 
+		AttributeDataType="xs:string">
+            <Value>Out</Value>
+        </Attribute>
+    </ExternalInterface>
+    <ExternalInterface Name="Order" ID="3c15cc27-96c6-45e1-add7-70e2b0c0d2f6" 
+	RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/Order">
+        <Attribute Name="Direction" RefAttributeType="AutomationMLBaseAttributeTypeLib/Direction" 
+		AttributeDataType="xs:string">
+            <Value>Out</Value>
+        </Attribute>
+    </ExternalInterface>
+</InternalElement>
+</InstanceHierarchy>
 ```
 
 [Back To Top](#Managing-Relations-in-CAEX)
