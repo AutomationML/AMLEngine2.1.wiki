@@ -103,7 +103,7 @@ using Aml.Engine.CAEX;
 var document = CAEXDocument.LoadFromFile("myFile.aml");
 
 // browse the Instance Hierarchies in the file to import some elements
-foreach (var instanceHierary in document.CaexFile.InstanceHierarchy)
+foreach (var instanceHierarchy in document.CAEXFile.InstanceHierarchy)
 {
     // browse all InternalElements deep and import the internal Elements to your system
     foreach (var internalElement in instanceHierarchy.Descendants<InternalElementType>())
