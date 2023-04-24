@@ -34,9 +34,9 @@ void AttributeValuesAndDataTypes(CAEXDocument document)
     attribute1.Value = System.Xml.XmlConvert.ToString(DateTime.Now, System.Xml.XmlDateTimeSerializationMode.Local);
     attribute1.AttributeDataType = AttributeTypeType.ClrToXmlType(typeof(DateTime));
 
-	// alternative methods to define the AttributeDataType:
-	attribute1.SetAttributeDataType (DateTime.Now);     // sets the type to the XmlType of the object type
-	attribute1.SetAttributeDataType (typeof(DateTime)); // sets the type to the XmlType of the ClrType
+    // alternative methods to define the AttributeDataType:
+    attribute1.SetAttributeDataType (DateTime.Now);     // sets the type to the XmlType of the object type
+    attribute1.SetAttributeDataType (typeof(DateTime)); // sets the type to the XmlType of the ClrType
 	
     // Attributes provide the 'AttributeValue'- property (also 'DefaultAttributeValue')
     // This property selects the correct xml encoding and decoding, depending of the assigned
@@ -58,10 +58,10 @@ void AttributeValuesAndDataTypes(CAEXDocument document)
     // ensure, that the saved value preserves the changed data type
     Debug.Assert(attribute1.AttributeValue is double);
 	
-	// if no AttributeDataType is defined for an attribute it is selected 
+    // if no AttributeDataType is defined for an attribute it is selected 
     // in the first assignment of a value	
     var attribute2 = element1.Attribute.Append("attribute2");
-	attribute2.AttributeValue = 1.0; // AttributeDataType is set to xs:double		
+    attribute2.AttributeValue = 1.0; // AttributeDataType is set to xs:double		
 }
 ```
 [Back to the Top](#Working-with-Attributes)
@@ -77,27 +77,27 @@ void CreateStructure ()
 {	
     var instanceHierarchy = document.CAEXFile.InstanceHierarchy.Append("ih1");
     var element1 = instanceHierarchy.InternalElement.Append("element1");
-	// adds a structure attribute to an element	
+    // adds a structure attribute to an element	
     var size = element1.Attribute.Append("Size");	
 	
-	// adds a With Attribute to the Size structure, setting the value 
-	// and the datatype to the value-type double using an extension method
+    // adds a With Attribute to the Size structure, setting the value 
+    // and the datatype to the value-type double using an extension method
     var width  = size.SetAttributeValue("Width", 10.0);	
 	
-	// adds a Height Attribute to the Size structure, setting the value 
-	// and the datatype to the value-type double using an extension method
+    // adds a Height Attribute to the Size structure, setting the value 
+    // and the datatype to the value-type double using an extension method
     var height = size.SetAttributeValue("Height", 20.0);
 	
-	// using attribute paths
-	element1.SetAttributeValue ("Size/With", 25.0);  // only for CAEX 3.0 documents	
-	element1.SetAttributeValue ("Size.With", 25.0);  // only for CAEX 2.15 documents
+    // using attribute paths
+    element1.SetAttributeValue ("Size/With", 25.0);  // only for CAEX 3.0 documents	
+    element1.SetAttributeValue ("Size.With", 25.0);  // only for CAEX 2.15 documents
 	
-	// using indexer to access structure elements
-	element1.Attribute["Size","Width"]=25.0;		// for all CAEX versions
+    // using indexer to access structure elements
+    element1.Attribute["Size","Width"]=25.0;// for all CAEX versions
 	
-	// using path as index
-	element1.Attribute [Size/With"]= 25.0;  // only for CAEX 3.0 documents	
-	element1.Attribute [Size.With"]= 25.0;  // only for CAEX 2.15 documents
+    // using path as index
+    element1.Attribute [Size/With"] = 25.0;  // only for a a CAEX 3.0 document
+    element1.Attribute [Size.With"] = 25.0;  // only for CAEX 2.15 document
 }
 
 ```
