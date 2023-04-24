@@ -13,9 +13,9 @@ Inheritance Relations exist between classes. A Subclass inherits properties from
 
 The programming examples show how to create inheritance relations between classes and how to use inheritance relations to interpret the meaning of AutomationML objects.
 
-### Inheritance of SystemUnitClasses
+### Inheritance of `SystemUnitClasses`
 
-Inheritance of classes can ce defined for _SystemUnitFamilyType_-, _RoleFamilyType_-, _InterfaceFamilyType_- and _AttributeFamilyType_- elements. This example defines _SystemUnitClass_ inheritance, other classes can be treated in the same way.
+Inheritance of classes can be defined for [`SystemUnitFamilyType-`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_SystemUnitFamilyType.htm),[`RoleFamilyType-`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_RoleFamilyType.htm), [`InterfaceFamilyType-`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InterfaceFamilyType.htm)  and [`AttributeFamilyType-`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_AttributeFamilyType.htm) elements. This example defines [`SystemUnitClass`](https://automationml.github.io/AMLEngine2.1/html/Methods_T_Aml_Engine_CAEX_SystemUnitClassType.htm) inheritance, other classes can be treated in the same way.
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -56,7 +56,7 @@ void CreateSystemUnitClassInheritance (CAEXDocument document)
 
 ### Overriding inherited elements
 
-Inherited elements defined in base classes like _AttributeType_- _InternalElementType_- or _ExternalInterfaceType_- elements can be overriden (modified or deleted) in sub-classes.
+Inherited elements defined in base classes like [`AttributeType-`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_AttributeType.htm), [`InternalElementType-`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InternalElementType.htm) or [`ExternalInterfaceType-`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_ExternalInterfaceType.htm) elements can be overridden (modified or deleted) in sub-classes.
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -100,7 +100,7 @@ void CreateOverridenAttributes(CAEXDocument document)
 
 ### Inheritance relations in role references
 
-Role references can be added to _SystemUnitFamilyType_ objects and _InternalElement_ objects. In this example, role references of a _SystemUnitClass_ are checked, if specific _RoleClasses_ are supported, where the _RoleClasses_ build an inheritance tree.
+Role references can be added to [`SystemUnitFamilyType`](https://automationml.github.io/AMLEngine2.1/html/Overload_Aml_Engine_CAEX_SystemUnitFamilyType_AddRoleClassReference.htm) objects and [`InternalElementType`](https://automationml.github.io/AMLEngine2.1/html/Overload_Aml_Engine_CAEX_InternalElementType_AddRoleClassReference.htm) objects. In this example, role references of a _SystemUnitClass_ are checked, if specific _RoleClasses_ are supported, where the _RoleClasses_ build an inheritance tree.
 
 ``` C#
 

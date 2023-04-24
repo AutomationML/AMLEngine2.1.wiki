@@ -5,14 +5,16 @@
 * [Working with CAEX Relations](Relations)
 * [Managing Inheritance](Inheritance)
 * [Attribut Values](Attributes)
+* [DocumentVersions](Document Versions)
 
 **Extended Examples**
 * [[Mirrors]]
 * [[Queries]]
 * [[Services]]
+* [[Indices]]
 * [[Validation]]
 
-**API Documentation**
-* [Overview](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/README.md)
-* [CAEX Class Model](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/README.md)
+**API Reference Guide**
+* [Overview](https://automationml.github.io/AMLEngine2.1/html/R_Project_AMLEngineDocumentation.htm)
+* [CAEX Class Model](https://automationml.github.io/AMLEngine2.1/media/CAEXClassDiagram.png)
 

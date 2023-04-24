@@ -15,7 +15,7 @@ using Aml.Engine.Services;
 using Aml.Engine.AmlObjects;
 
 // Create a new document.
-var document = CAEXDocument.New_Document ();
+var document = CAEXDocument.New_CAEXDocument ();
 
 // Add the standard AutomationML InterfaceClass library to this document.
 AutomationMLInterfaceClassLibType.InterfaceClassLib(document);
@@ -34,11 +34,11 @@ LookupService.Register();
 
 var interfaceClass = document.FindByPath (AutomationMLInterfaceClassLib.InterlockingVariableInterface);
 ```
-​  
+  
 
 **Reference**
 
-[LookupService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/LookupService/README.md)
+[`LookupService`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_LookupService.htm)
 
 [Back To Top](#Advanced-document-processing-using-services)    
 
@@ -73,7 +73,7 @@ else
 
 **Reference**
 
-[CAEXSchemaTransformer](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/CAEXSchemaTransformer/README.md)
+[`CAEXSchemaTransformer`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_CAEXSchemaTransformer.htm)
 
 
 [Back To Top](#Advanced-document-processing-using-services)

@@ -1,10 +1,10 @@
 # Mirror examples
 
-These examples explain the use of **mirror** objects in AutomationML using the **AMLEngine**. Mirrors can be defined for _InternalElement_-, _ExternalInterface_- and _AttributeType_- objects. An element, refrenced by a mirror object is called **master**.
+These examples explain the use of **mirror** objects in AutomationML using the **AMLEngine**. Mirrors can be defined for [`InternalElement`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InternalElementType.htm)-, [`ExternalInterface`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_ExternalInterfaceType.htm)- and [`AttributeType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_AttributeType.htm)- objects. An element, referenced by a mirror object is called **master**.
 
 ### Attribute Mirrors
 
-Attribute mirrors are _AttributeType_ objects, referencing other _AttributeType_ objects.
+Attribute mirrors are `AttributeType` objects, referencing other `AttributeType` objects.
 
 ``` C#
 using Aml.Engine.CAEX;

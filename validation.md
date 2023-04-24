@@ -8,11 +8,11 @@ This topic contains the following examples:
 <li><a href="#see-also">See Also</a></li>
 </ul>
 
-To validate a document, a service, which implements the [IValidator](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services.Interfaces/IValidator_1/README.md) interface has to be used. The **Aml.Engine** currently contains one implementation of this interface, the [ValidatorService](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidatorService/README.md). If validation issues are detected, also possible repair options are included in the validation result. See the [ValidationElement](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationElement/README.md) class, which information is included in the validation result.
+To validate a document, a service, which implements the [`IValidator`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_Interfaces_IValidator.htm) interface has to be used. The **Aml.Engine** currently contains one implementation of this interface, the [`ValidatorService`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_ValidatorService.htm). If validation issues are detected, also possible repair options are included in the validation result. See the [`ValidationElement`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_ValidationElement.htm) class, which information is included in the validation result.
 
 ### Validating a document
 
-This example show, how a document can be validated and how the obtained result can be read using extension methods, defined in [ValidationResults](https://github.com/AutomationML/AMLEngine2.1/tree/master/Documentation/Aml.Engine.Services/ValidationResults/README.md).
+This example show, how a document can be validated and how the obtained result can be read using extension methods, defined in [`ValidationResults`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_ValidationResults.htm).
 
 **Validate a document**
 
@@ -111,5 +111,5 @@ void ValidateName (CAEXDocument document)
 ## See Also
 
 ### Reference
-- [NameValidation](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/ValidatorService/NameValidation.md)
-- [UniqueNameService](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.Services/UniqueNameService/README.md)
+- [`NameValidation`](https://automationml.github.io/AMLEngine2.1/html/M_Aml_Engine_Services_ValidatorService_NameValidation.htm)
+- [`UniqueNameService`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_UniqueNameService.htm)

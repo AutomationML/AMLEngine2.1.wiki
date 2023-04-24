@@ -1,6 +1,6 @@
 # Managing Relations in CAEX
 
-In these programming examples, relations between CAEX objects are created and processed. The following examples are provided:
+In these programming examples, relations between `CAEXObjects` are created and processed. The following examples are provided:
 <ul>
 <li><a href="#InternalElement-creation-by-class-instantiation">InternalElement creation by class instantiation</a></li>
 <li><a href="#ExternalInterface-creation-by-class-instantiation">ExternalInterface creation by class instantiation</a></li>
@@ -13,11 +13,11 @@ In these programming examples, relations between CAEX objects are created and pr
 
 ## Working with Class Instance Relations
 
-In AutomationML, the CAEX elements _SystemUnitFamilyType_, _InterfaceFamilyType_, _RoleFamilyType_ and _AttributeFamilyType_ are referred to as classes. It is possible, to instanciate classes; classes and their instances are associated by class-instance relations.
+In AutomationML, the CAEX elements [`SystemUnitFamilyType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_SystemUnitFamilyType.htm), [`InterfaceFamilyType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InterfaceFamilyType.htm), [`RoleFamilyType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_RoleFamilyType.htm) and [`AttributeFamilyType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_AttributeFamilyType.htm) are referred to as classes. It is possible, to instantiate classes; classes and their instances are associated by class-instance relations.
 
-### **InternalElement** creation by class instantiation
+### **`InternalElement`** creation by class instantiation
 
-_InternalElementType_ objects (called **InternalElements**) can be created by instantiation of _SystemUnitFamilyType_ objects. A class instance always contains all elements of the class and a reference back to the original class. 
+[`InternalElementType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InternalElementType.htm) objects (called **InternalElements**) can be created by instantiation of `SystemUnitFamilyType` objects. A class instance always contains all elements of the class and a reference back to the original class. 
 
 ![](images/RelationsSUC.png)
 
@@ -105,9 +105,9 @@ OriginVersion="" OriginID="" OriginName=""/>
 
 [Back To Top](#Managing-Relations-in-CAEX)
 
-### **ExternalInterface** creation by class instantiation
+### **`ExternalInterface`** creation by class instantiation
 
-_ExternalInterfaceType_ objects (called **ExternalInterfaces**) can be created by instantiation of _InterfaceFamilyType_ objects. ExternalInterfaces are needed to create instance to instance relatons.
+[`ExternalInterfaceType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_ExternalInterfaceType.htm) objects (called **ExternalInterfaces**) can be created by instantiation of `InterfaceFamilyType` objects. ExternalInterfaces are needed to create instance to instance relations.
 
 ![](images/RelationsIC.png)
 
@@ -197,10 +197,10 @@ OriginVersion="" OriginID="" OriginName=""/>
 
 [Back To Top](#Managing-Relations-in-CAEX)
 
-### RoleRequirement creation by class instantiation.
+### `RoleRequirement` creation by class instantiation.
 
-_RoleRequirementType_ objects (called **RoleRequirements**) can be created by instantiation of _RoleFamilyType_ objects.
-RoleRequirements are attached to InternalElements to add a meaning to the element.
+[`RoleRequirementType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_RoleRequirementsType.htm) objects (called **RoleRequirements**) can be created by instantiation of `RoleFamilyType` objects.
+RoleRequirements are attached to `InternalElements` to add a meaning to the element.
 
 ![](images/RelationsRC.png)
 
@@ -277,7 +277,7 @@ The XML Text, created by this example is shown below.
 
 ### Attribute creation by class instantiation
 
-_AttributeType_ objects (called **Attributes**) can be created by instantiation of _AttributeFamilyType_ objects.
+[`AttributeType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_AttributeType.htm) objects (called **Attributes**) can be created by instantiation of `AttributeFamilyType` objects.
 
 ![](images/ATRelation.png)
 
@@ -287,9 +287,9 @@ _AttributeType_ objects (called **Attributes**) can be created by instantiation 
 
 ## Working with Instance to Instance Relations
 
-### Creation of instance to instance relations with **InternalLinks**
+### Creation of instance to instance relations with **`InternalLinks`**
 
-_InternalLinkType_ objects (called **InternalLinks**) relate two InternalElements. The linkage uses ExternalInterfaces, attached to the InternalElements.
+[`InternalLinkType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InternalLinkType.htm) objects (called **InternalLinks**) relate two InternalElements. The linkage uses ExternalInterfaces, attached to the InternalElements.
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -324,7 +324,7 @@ var relation = InternalLinkType.New_InternalLink (internalElementA.ExternalInter
 ### Creation of class to class relations using AutomationML Base Classes
 
 Class to class relations define inheritance relationships between a base class and its derived subclass. 
-Relationships are only defined between classes of the same type, which are _RoleFamilyType_, _SystemUnitFamilyType_, _InterfaceFamilyType_ and _AttributeFamilyType_.
+Relationships are only defined between classes of the same type, which are `RoleFamilyType`, `SystemUnitFamilyType`, `InterfaceFamilyType` and `AttributeFamilyType`.
 
 
 ``` C#
@@ -357,10 +357,10 @@ void methodWithClassPath ()
 
 **References**
 
-- [IClassWithBaseClassReference](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/IClassWithBaseClassReference/README.md/)
-- [BaseClass](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/InterfaceFamilyType/BaseClass.md/), 
-- [InterfaceClassLib](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLInterfaceClassLibType/README.md/) 
-- [MakeAutomationMLBaseInterface](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLInterfaceClassLib/MakeAutomationMLBaseInterface.md/)
+- [`IClassWithBaseClassReference`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_IClassWithBaseClassReference.htm)
+- [`BaseClass`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_IClassWithBaseClassReference_1_BaseClass.htm), 
+- [`InterfaceClassLib`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InterfaceClassLibType.htm) 
+- [`MakeAutomationMLBaseInterface`](https://automationml.github.io/AMLEngine2.1/html/M_Aml_Engine_AmlObjects_AutomationMLInterfaceClassLib_MakeAutomationMLBaseInterface.htm)
 
 
 [Back To Top](#Managing-Relations-in-CAEX)

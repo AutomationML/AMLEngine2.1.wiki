@@ -28,9 +28,9 @@ A document transformation service can be used, to transform CAEX 2.15 documents 
 An example implementation is provided [here](../Samples/service.md).
 
 
-## Mandatory Attribute RefBaseRoleClassPath
+## Mandatory Attribute `RefBaseRoleClassPath`
 
-The Attribute _RefBaseRoleClassPath_ defined for _RoleRequirements_ is mandatory in CAEX 3.0
+The Attribute [`RefBaseRoleClassPath`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_RoleRequirementsType_RefBaseRoleClassPath.htm) defined for a [`RoleRequirementsType`](https://automationml.github.io/AMLEngine2.1/html/Properties_T_Aml_Engine_CAEX_RoleRequirementsType.htm) is mandatory in CAEX 3.0
 \
 ![](media/c1.png)
 \
@@ -38,18 +38,18 @@ The Attribute _RefBaseRoleClassPath_ defined for _RoleRequirements_ is mandatory
 
 ## Native Support of multiple role references
 
-In CAEX 3.0, the CAEX Element _InternalElementType_ can have multiple _RoleRequirements_ assigned.
+In CAEX 3.0, the CAEX Element [`InternalElementType`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InternalElementType.htm) can have multiple [`RoleRequirements`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_InternalElementType_RoleRequirements.htm) assigned.
 
-The _MappingObject_ is moved below the _RoleRequirements_ to define their context.
+The [`MappingObject`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_RoleRequirementsType_MappingObject.htm) is moved below the `RoleRequirements` to define their context.
 \
 ![](media/c2.png) 
 \
 [Back To Top](#CAEX-Changes)
 
 
-## AttributeLibrary and AttributeFamiliyType with reference
+## `AttributeLibrary` and `AttributeFamiliyType` with reference
 
-The _AttributeTypeLib_ is a new library type in CAEX 3.0. It contains _AttributeFamilyTypes_ which can be referenced in Attributes with the _RefAttributeType_ to define the Attribute Type.
+The [`AttributeTypeLib`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_AttributeTypeLibType.htm) is a new library type in CAEX 3.0. It contains [`AttributeFamilyTypes`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_AttributeFamilyType.htm) which can be referenced in Attributes with the [`RefAttributeType`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_AttributeTypeType_RefAttributeType.htm) to define the Attribute Type.
 \
 ![](media/c3.png)
 \
@@ -61,9 +61,9 @@ The _AttributeTypeLib_ is a new library type in CAEX 3.0. It contains _Attribute
 [Back To Top](#CAEX-Changes)
 
 
-## xs-anyType removed and replaced
+## `xs-anyType` removed and replaced
 
-The _xs:anyType_ has been replaced with _xs:string_ as value type.
+The `xs:anyType` has been replaced with `xs:string` as value type.
 \
 ![](media/c5.png)
 \
@@ -71,16 +71,16 @@ The _xs:anyType_ has been replaced with _xs:string_ as value type.
 
 ## Native support of nested interfaces
 
-The _InterfaceClassType_ can contain child _ExternalInterfaceType_ elements.
+The `InterfaceClassType` can contain child [`ExternalInterfaceType`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_InterfaceClassType_ExternalInterface.htm) elements.
 \
 ![](media/c6.png)
 \
 [Back To Top](#CAEX-Changes)
 
 
-## SuperiorStandardVersion
+## `SuperiorStandardVersion`
 
-The new attribute _SuperiorStandardVersion_ allows defining the superior version number of the used AutomationML standard.
+The new attribute [`SuperiorStandardVersion`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_CAEXFileType_SuperiorStandardVersion.htm) allows defining the superior version number of the used AutomationML standard.
 \
 ![](media/c7.png)
 \
@@ -88,9 +88,9 @@ The new attribute _SuperiorStandardVersion_ allows defining the superior version
 
 
 
-## SourceDocumentInformation
+## `SourceDocumentInformation`
 
-In CAEX 3.0, the _SourceDocumentInformation_ shall be used to define information about the data source.
+In CAEX 3.0, the [`SourceDocumentInformation`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_CAEXFileType_SourceDocumentInformation.htm) shall be used to define information about the data source.
 \
 ![](media/c8.png)
 \
@@ -98,9 +98,9 @@ In CAEX 3.0, the _SourceDocumentInformation_ shall be used to define information
 
 
 
-## SourceObjectInformation
+## `SourceObjectInformation`
 
-The new element _SourceObjectInformation_ can be used to store the original object-ID of the belonging document source and object source.
+The new element [`SourceObjectInformation`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_CAEXBasicObject_SourceObjectInformation.htm) can be used to store the original object-ID of the belonging document source and object source.
 \
 ![](media/c9.png)
 \
@@ -120,7 +120,7 @@ In CAEX 3.0 a namespace definition for the CAEX schema is added.
 
 ## Mirror objects
 
-In CAEX 3.0 the Mirror concept is extended to attributes and interfaces but forbids that mirror objects hold individual children or attributes.
+In CAEX 3.0 the Mirror concept is extended to [attributes](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_AttributeType_Master.htm) and [external interfaces](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_ExternalInterfaceType_Master.htm) but forbids that mirror objects hold individual children or attributes.
 
 \
 ![](media/c11.png)
@@ -129,9 +129,9 @@ In CAEX 3.0 the Mirror concept is extended to attributes and interfaces but forb
 
 
 
-## InternalLink
+## `InternalLink`
 
-The modeling of _InternalLinks_ has been refined. The _RefPartnerSideA_ and _RefPartnerSideB_ are mandatory, open links are reflected by an empty string.
+The modeling of `InternalLinks` has been refined. The [`RefPartnerSideA`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_InternalLinkType_RefPartnerSideA.htm) and [`RefPartnerSideB`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_InternalLinkType_RefPartnerSideB.htm) are mandatory, open links are reflected by an empty string.
 
 \
 ![](media/c12.png)
@@ -142,7 +142,7 @@ The modeling of _InternalLinks_ has been refined. The _RefPartnerSideA_ and _Ref
 
 ## Interface Mappings
 
-The _InterfaceNameMapping_ has been replaced by the _InterfaceIdMapping_. Interface mapping bases on the CAEXObject IDs instead of the CAEXObject names.
+The [`InterfaceNameMapping`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InterfaceNameMappingType.htm) has been replaced by the [`InterfaceIdMapping`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_InterfaceIDMappingType.htm). Interface mapping bases on the `CAEXObject` IDs instead of the `CAEXObject` names.
 
 \
 ![](media/c13.png)

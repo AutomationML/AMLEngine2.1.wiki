@@ -12,13 +12,11 @@ This topic contains the following examples:
 <li><a href="#Removal-of-Elements">Removal of Elements</a></li>
 </ul>
 
-These code examples show basic principles for AutomationML application development using the **AMLEngine**. 
-The class diagram below  only shows the top level classes used in the examples and which are needed to model an automation system topology. The CAEX Classes are all defined in the [Aml.Engine.CAEX](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/README.md) namespace. 
+These code examples show basic principles for AutomationML application development using the **AMLEngine**. The class diagram below  only shows the top level classes used in the examples and which are needed to model an automation system topology. The CAEX Classes are all defined in the [`Aml.Engine.CAEX`](https://automationml.github.io/AMLEngine2.1/html/N_Aml_Engine_CAEX.htm) namespace. 
 
 ![](images/CLMain.png)
 
-The [CAEXDocument](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.CAEX/CAEXDocument/README.md) represents the base class for creating and processing AutomationML documents. There are various loading methods for processing existing documents. The most common is loading a document from a file. Other loading methods exist for byte arrays, streams or strings.
-Loading a document from a stream is required for processing packed documents of an [AutomationML container](https://github.com/AutomationML/AMLEngine2.1/blob/master/Documentation/Aml.Engine.AmlObjects/AutomationMLContainer/README.md).
+The [`CAEXDocument`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_CAEXDocument.htm) represents the base class for creating and processing AutomationML documents. There are various loading methods for processing existing documents. The most common is loading a document from a file. Other loading methods exist for byte arrays, streams or strings. Loading a document from a stream is required for processing packed documents of an [`AutomationMLContainer`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_AmlObjects_AutomationMLContainer.htm).
 
 ### Loading a Document
 
@@ -29,8 +27,11 @@ using Aml.Engine.AmlObjects;
 // loading from a file
 var document = CAEXDocument.LoadFromFile ("myFile.aml");
 
+// loading from a file with indices for fast queries (use this for read-only documents only)
+var document = CAEXDocument.LoadFromFile ("myFile.aml", createIndices:true);
+
 // loading an AutomationML container from a file and the contained root
-// AutomaitonML document from the container stream.
+// AutomationML document from the container stream.
 var container = new AutomationMLContainer ("myContainer.amlx");
 var rootDocument = CAEXDocument.LoadFromStream ( container.RootDocumentStream());
 ```
@@ -45,7 +46,7 @@ CAEX documents can be saved as a file, a stream or a string.
 ``` C#
 using Aml.Engine.CAEX;
 
-CAEXDocument.SaveToFile ("myFile.aml", true);
+myDocument.SaveToFile ("myFile.aml", true);
 ```
 
 [Back to the Top](#Basic-code-examples)
@@ -58,38 +59,69 @@ With the introduction of CAEX version 3.0, CAEX documents can be created in diff
 using Aml.Engine.CAEX;
 
 // a version CAEX 3.0 document
-var document = CAEXDocument.New_Document ();
+var document = CAEXDocument.New_CAEXDocument ();
 
 // appending some content
 var myIH = document.CAEXFile.InstanceHierarchy.Append("myIH");
 var myIE = myIH.InternalElement.Append("myIE");
 
 // a version 2.15 document
-var document2 = CAEXDocument.New_Document (CAEXSchema.CAEX2_15);
+var document2 = CAEXDocument.New_CAEXDocument (CAEXSchema.CAEX2_15);
 
 ```
 
 [Back to the Top](#Basic-code-examples)
 
-### Accessing properties using Indexers
+### Accessing objects using Indexers
 
-There are index based access methods to get a specific element in a sequence. In most sequences in CAEX, name uniqueness is required. The element name can therefore be used as an index. Another index used is a name-value pair, the name denotes a property of an element and the value denotes the property value.
+There are index based access methods to get a specific element in a sequence. The index based access is possible for a [`CAEXSequence`]([https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_CAEXSequence_1.htm) and a [`CAEXSequenceOfCAEXObjects`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_CAEXSequenceOfCAEXObjects_1.htm). 
+
+- In most sequences of type `CAEXSequenceOfCAEXObjects`, name uniqueness is required. The object name can therefore be used as an index. 
+- For a hierarchy of sequences it is also possible to define an index by using the path (concatenation of names, using the [`PathPartSeperator`](https://automationml.github.io/AMLEngine2.1/html/Overload_Aml_Engine_CAEX_Extensions_CAEXPathBuilder_PathPartSeparator.htm) between each name or simply an enumeration of names.
+- For a `CAEXSequence` a name-value pair can be defined as an index, the name denotes an attribute of an element and the value denotes the attribute value. These are not CAEX element attributes, but `xs-attribute` elements such as the [Alias-Attribute of an `ExternalReferenceType`](https://automationml.github.io/AMLEngine2.1/html/P_Aml_Engine_CAEX_ExternalReferenceType_Alias.htm).
 
 ``` C#
 using Aml.Engine.CAEX;
 
-var document = CAEXDocument.New_Document ();
-var myIH = document.CAEXFile.InstanceHierarchy.Append("myIH");
-myIH.Version = "1.0";
+var document = CAEXDocument.New_CAEXDocument ();
 
-// Get the first CAEXElement from the sequence of elements
+// create an empty InstanceHierarchy
+var myIH = document.CAEXFile.InstanceHierarchy.Append("myIH");
+
+// Get the first CAEXElement from the sequence of InstanceHierarchies
 myIH = document.CAEXFile.InstanceHierarchy[0];
 
-// Get the first CAEXElement from the sequence of elements with the name "myIH"
+// Get the first CAEXElement from the sequence of InstanceHierarchies with the name "myIH"
 myIH = document.CAEXFile.InstanceHierarchy["myIH"];
 
-// Get the first CAEXElement with a specific attribute AND value from the sequence of elements
-myIH = document.CAEXFile.InstanceHierarchy[(Name:"Version", Value:"1.0")];
+// Append an InternalElement named "IE1" with one child element "IE1_1"
+var ie1_1 = myIH.InternalElement.Append("IE1").Append("IE1_1");
+
+// set the ID
+ie_1.ID ="E1";
+
+// Access the child InternalElement from the InstanceHierarchy
+// by specifying the names of the element tree 
+ie1_1 = myIH.InternalElement["IE1", "IE1_1"];
+
+// Access the child InternalElement from the InstanceHierarchy
+// by specifying the path to the child
+ie1_1 = myIH.InternalElement["IE1/IE1_1"];
+
+// Access the InternalElement using the ID-Attribute
+ie1_1 = myIH.InternalElement["IE1"]?.InternalElement[("ID","E1")];
+
+// Append an Attribute named "AT1" with one child attribute "AT1_1"
+var at1_1 = ie1_1.Attribute.Append("AT1").Attribute.Append("AT1_1");
+
+// Access the child Attribute from the InternalElement
+// by specifying the names of the attribute element tree (this method is CAEX schema independent)
+at1_1 = myIE.Attribute["AT1", "AT1_1"];
+
+at1_1 = myIE.Attribute["AT1.AT1_1"]; // this mode is defined for CAEX 2.15 only
+at1_1 = myIE.Attribute["AT1/AT1_1"]; // this mode is defined for CAEX 3.0  only
+
+
 ```
 
 [Back to the Top](#Basic-code-examples)
@@ -117,7 +149,7 @@ foreach (var instanceHierarchy in document.CAEXFile.InstanceHierarchy)
 
 ### Copying Elements
 
-When CAEX Elements are copied you can decide to automatically assign new IDs to the copied elements. If the copied structure contains ID references, then these references will also get updated. When classes are copied, it is possible to copy the class either with or without all its contained child classes. 
+When CAEX Elements are [copied](https://automationml.github.io/AMLEngine2.1/html/M_Aml_Engine_CAEX_CAEXObject_Copy.htm) you can decide to automatically assign new IDs to the copied elements. If the copied structure contains ID references, then these references will also get updated. When classes are copied, it is possible to copy the class either with or without all its contained child classes. 
 
 ``` C#
 using Aml.Engine.CAEX;
@@ -149,7 +181,7 @@ void CopyElements(CAEXDocument document)
 
 ### Insertion of Elements
 
-The CAEX Class model defines various element sequences where you can insert new elements. You need not to know the appropriate sequence for an element, the **AMLEngine** always selects the correct sequence on insertion requests. 
+The CAEX Class model defines various element sequences where you can insert new elements. You need not to know the appropriate sequence for an element, the **AMLEngine** always selects the correct sequence on insertion requests. CAEX objects which can be part of a sequence of other objects of the same type are implementations of [`IMultipleOccurrences`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_CAEX_IMultipleOccurrences_1.htm).
 
 ``` C#
 using Aml.Engine.CAEX;
