@@ -95,9 +95,9 @@ void CreateStructure ()
     // using indexer to access structure elements
     element1.Attribute["Size","Width"]=25.0;// for all CAEX versions
 	
-    // using path as index
-    element1.Attribute [Size/With"] = 25.0;  // only for a a CAEX 3.0 document
-    element1.Attribute [Size.With"] = 25.0;  // only for CAEX 2.15 document
+    // using path as index to access the structure element
+    element1.Attribute ["Size/With"] = 25.0;  // only for a a CAEX 3.0 document
+    element1.Attribute ["Size.With"] = 25.0;  // only for a CAEX 2.15 document
 }
 
 ```
