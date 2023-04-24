@@ -5,7 +5,7 @@
 * [Working with CAEX Relations](Relations)
 * [Managing Inheritance](Inheritance)
 * [Attribut Values](Attributes)
-* [DocumentVersions](Document Versions)
+* [Document Versions](DocumentVersions)
 
 **Extended Examples**
 * [[Mirrors]]
