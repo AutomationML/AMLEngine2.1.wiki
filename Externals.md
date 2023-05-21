@@ -24,35 +24,35 @@ using Aml.Engine.Services.Interfaces;
 
 public CAEXDocument OutsourceLibrary()
 {
-	// creates an empty CAEX document
-	var document = CAEXDocument.New_CAEXDocument();
+    // creates an empty CAEX document
+    var document = CAEXDocument.New_CAEXDocument();
    
     // registration of the split service
-	var splitService = SplitService.Register();
+    var splitService = SplitService.Register();
 	
-	// Add the AutomationMLBaseRoleClassLib to the document and mark the library as a split point
-	splitService.SetSplitPoint(document.AddAutomationMLBaseRoleClassLib());
+    // Add the AutomationMLBaseRoleClassLib to the document and mark the library as a split point
+    splitService.SetSplitPoint(document.AddAutomationMLBaseRoleClassLib());
 
-	// Append a SystemUnitClass referencing the standard Resource-RoleClass
-	var s1 = document.SytemUnitClassLib.Append("slib").SystemUnitClass.Append("s1");
-	s1.AddRoleClassReference(AutomationMLBaseRoleClassLib.Resource);
+    // Append a SystemUnitClass referencing the standard Resource-RoleClass
+    var s1 = document.SytemUnitClassLib.Append("slib").SystemUnitClass.Append("s1");
+    s1.AddRoleClassReference(AutomationMLBaseRoleClassLib.Resource);
 
-	// Outsource the AutomationMLBaseRoleClassLib to an external file
-	splitService.Split(document, alias:"Base", filePath:"./base.aml");
+    // Outsource the AutomationMLBaseRoleClassLib to an external file
+    splitService.Split(document, alias:"Base", filePath:"./base.aml");
 	
-	// Remove the SplitService from the Service Registration
-	SplitService.UnRegister();
+    // Remove the SplitService from the Service Registration
+    SplitService.UnRegister();
 	
-	// When the split is executed, the document contains a new external reference with
+    // When the split is executed, the document contains a new external reference with
     // the provided 'alias' and 'path'. The RoleClassLibrary is removed from the document. 
     // The reference to the roleClass is changed to a reference with the defined alias.
     // This is checked with the following assertions.
-	// -----------------------------------------------------------------------------------
-	// Assert.NotNull(document.ExternalReferenceFromAlias("Base"));
-	// Assert.IsNull (document.RoleClassLib[0]);
+    // -----------------------------------------------------------------------------------
+    // Assert.NotNull(document.ExternalReferenceFromAlias("Base"));
+    // Assert.IsNull (document.RoleClassLib[0]);
     // Assert.AreEqual ("Base@AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource", 
-	// 		s1.SupportedRoleClass[0].RefRoleClassPath);
-	// -----------------------------------------------------------------------------------
+    // 		s1.SupportedRoleClass[0].RefRoleClassPath);
+    // -----------------------------------------------------------------------------------
 
     return document;
 }
@@ -73,25 +73,25 @@ using Aml.Engine.Services.Interfaces;
 
 public void AccessExternalRoleClass()
 {
-	// use the CAEX document from the previous example
-	var document = OutsourceLibrary();   
+    // use the CAEX document from the previous example
+    var document = OutsourceLibrary();   
 
-	// To work with external classes, the ExternalReferenceResolver is needed
-	var externalsResolver = ExternalReferenceResolver.Register();
+    // To work with external classes, the ExternalReferenceResolver is needed
+    var externalsResolver = ExternalReferenceResolver.Register();
 
-	// Get the systemUnitClass
-	var s1 = document.SytemUnitClassLib["slib"]["s1"];
+    // Get the systemUnitClass
+    var s1 = document.SytemUnitClassLib["slib"]["s1"];
 	
-	// Get the supported roleClass, this roleClass is found by the ExternalReferenceResolver in the
-	// outsourced library.
-	var roleClass = s1.Roles.First();
+    // Get the supported roleClass, this roleClass is found by the ExternalReferenceResolver in the
+    // outsourced library.
+    var roleClass = s1.Roles.First();
 	
-	// The following assertions hold
-	// ----------------------------------------------------------------------------
-	// Assert.IsNotNull(roleClass);
-	// Assert.AreNotEqual(roleClass.Document, s1.Document);	
+    // The following assertions hold
+    // ----------------------------------------------------------------------------
+    // Assert.IsNotNull(roleClass);
+    // Assert.AreNotEqual(roleClass.Document, s1.Document);	
     // Assert.IsTrue (externalsResolver.IsExternal(roleClass.Node, out var alias));            
-	// ----------------------------------------------------------------------------
+    // ----------------------------------------------------------------------------
     
     // add a child systemUnitClass
     var s1_1=(SystemUnitFamilyType) s1.AddChild("s1_1");
@@ -101,22 +101,21 @@ public void AccessExternalRoleClass()
 
     // The roleClass is recognized as an external Object and the reference to the class
     // is created including the alias of the external document    
-	// ----------------------------------------------------------------------------------
+    // ----------------------------------------------------------------------------------
     // Assert.AreEqual("Base@AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource", 
     // 		s1_1.SupportedRoleClass[0].RefRoleClassPath);    
-	// ----------------------------------------------------------------------------------
+    // ----------------------------------------------------------------------------------
 	
-	// Add a new RoleClass Library with a new role derived from the external role
-	var myResource = document.RoleClassLib.Append("rLib").RoleClass.AppendWithReference(
+    // Add a new RoleClass Library with a new role derived from the external role
+    var myResource = document.RoleClassLib.Append("rLib").RoleClass.AppendWithReference(
 		"myResource", referencedClass:roleClass, out var isReferenced);
      
-	// The assertions check, wether the reference is created and defined with an alias
-	// ----------------------------------------------------------------------------------
-	// Assert.AreEqual("Base@AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource", 
-	// 		myResource.RefBaseClassPath);
-	// Assert.IsTrue(isReferenced);
-	// ----------------------------------------------------------------------------------
-
+    // The assertions check, wether the reference is created and defined with an alias
+    // ----------------------------------------------------------------------------------
+    // Assert.AreEqual("Base@AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource", 
+    // 		myResource.RefBaseClassPath);
+    // Assert.IsTrue(isReferenced);
+    // ----------------------------------------------------------------------------------
 }
 ```
 
@@ -135,44 +134,44 @@ using Aml.Engine.Services.Interfaces;
 
 public void DeriveFromExternalRoleClass()
 {
-	// use the CAEX document from the first example
-	var document = OutsourceLibrary();   
+    // use the CAEX document from the first example
+    var document = OutsourceLibrary();   
 
-	// To work with external classes, the ExternalReferenceResolver is needed
-	var externalsResolver = ExternalReferenceResolver.Register();	
+    // To work with external classes, the ExternalReferenceResolver is needed
+    var externalsResolver = ExternalReferenceResolver.Register();	
 	
-	// Find the baseRole Class in the external document.
-	// Variant 1: Use the alias path and search from the document. 
-	// The alias path is formatted using string interpolation and defined constants 
-	var path = $"Base{CAEXPathBuilder.AliasSeparator}{AutomationMLBaseRoleClassLib.Resource}";
-	var roleClass = document.FindByPath (path) as RoleFamilyType;
+    // Find the baseRole Class in the external document.
+    // Variant 1: Use the alias path and search from the document. 
+    // The alias path is formatted using string interpolation and defined constants 
+    var path = $"Base{CAEXPathBuilder.AliasSeparator}{AutomationMLBaseRoleClassLib.Resource}";
+    var roleClass = document.FindByPath (path) as RoleFamilyType;
 	
-	// Variant 2: Locate the external document and use the standard path
-	var result = externalsResolver.LoadOrGetReferencedDocument(document.ExternalReferenceFromAlias("Base"));
-	if (result.Document == null)
-	{
-		Console.WriteLine(result.Message);
-	}
-	else
-	{
-		// the result.Document ist the document, containing the external library
-		roleClass = result.Document.FindByPath(AutomationMLBaseRoleClassLib.Resource) as RoleFamilyType;
-	}
+    // Variant 2: Locate the external document and use the standard path
+    var result = externalsResolver.LoadOrGetReferencedDocument(document.ExternalReferenceFromAlias("Base"));
+    if (result.Document == null)
+    {
+	Console.WriteLine(result.Message);
+    }
+    else
+    {
+	// the result.Document ist the document, containing the external library
+	roleClass = result.Document.FindByPath(AutomationMLBaseRoleClassLib.Resource) as RoleFamilyType;
+    }
 	
-	// To get the external reference by an alias an indexed access is also possible
-	// var extRef = document.CAEXFile.ExternalReference[(CAEX_CLASSModel_TagNames.ALIAS_ATTRIBUTE, "Base")];
+    // To get the external reference by an alias an indexed access is also possible
+    // var extRef = document.CAEXFile.ExternalReference[(CAEX_CLASSModel_TagNames.ALIAS_ATTRIBUTE, "Base")];
 	
-	// Add a new RoleClassLibrary with a new RoleClass, derived from the external RoleClass
+    // Add a new RoleClassLibrary with a new RoleClass, derived from the external RoleClass
     // The RoleClass "myRessource" gets a reference to the external Resource-RoleClass
-	var myResource = document.RoleClassLib.Append("rLib").RoleClass.AppendWithReference(
+    var myResource = document.RoleClassLib.Append("rLib").RoleClass.AppendWithReference(
 		name:"myResource", referencedClass:roleClass, out var isReferenced);
      
-	// The assertions check, wether the reference is created and defined with an alias
-	// ----------------------------------------------------------------------------------
-	// Assert.AreEqual("Base@AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource", 
-	// 		myResource.RefBaseClassPath);
-	// Assert.IsTrue(isReferenced);
-	// ----------------------------------------------------------------------------------
+    // The assertions check, wether the reference is created and defined with an alias
+    // ----------------------------------------------------------------------------------
+    // Assert.AreEqual("Base@AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource", 
+    // 		myResource.RefBaseClassPath);
+    // Assert.IsTrue(isReferenced);
+    // ----------------------------------------------------------------------------------
 }
 ```
 
