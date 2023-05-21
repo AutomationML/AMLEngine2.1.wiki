@@ -13,6 +13,7 @@
 * [[Services]]
 * [[Indices]]
 * [[Validation]]
+* [[Working with Externals](Externals)]
 
 **API Reference Guide**
 * [Overview](https://automationml.github.io/AMLEngine2.1/html/R_Project_AMLEngineDocumentation.htm)
