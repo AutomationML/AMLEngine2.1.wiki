@@ -204,7 +204,7 @@ using Aml.Engine.Services.Interfaces;
 
 public void ImportExternalsTest()
 {
-	// create the external documents as defined for this example
+    // create the external documents as defined for this example
     using (var document = CAEXDocument.New_CAEXDocument())
     {
         var aLib = document.SystemUnitClassLib.Append("ALib");
@@ -230,33 +230,34 @@ public void ImportExternalsTest()
 		
         // To work with external classes, the ExternalReferenceResolver is needed
         var externalsResolver = ExternalReferenceResolver.Register();	
-
+        
+        // Get the external document
         var (Document, Message) = externalsResolver.LoadOrGetReferencedDocument(refa);
 		
-		// locate the classes to be imported
+	// locate the classes to be imported
         var ca2 = Document.FindByPath("ALib/CA2");
         var ca1 = Document.FindByPath("ALib/CA1");
 
         // simply call the standard insert method to import the external class ca2 
-		// the reference to the BaseClass is updated
+	// the reference to the BaseClass is updated
         document.SystemUnitClassLib.Append("Lib").Insert (ca2);
 
-		// These assertions are true 
-		// ----------------------------------------------------------------------------------
+	// These assertions are true 
+	// ---------------------------------------------------------------------------------------------
         // Assert.AreEqual(document.SystemUnitClassLib["Lib"]["CA2"].RefBaseClassPath, "RefA@ALib/CA1");
         // Assert.AreEqual(document.SystemUnitClassLib["Lib"]["CA2"].BaseClass, ca1);
-        // ----------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------
         
-		// simply call the standard insert method to import the external class ca1
-		// an additional ExternalReference is created to reference the BaseClass        
+	// simply call the standard insert method to import the external class ca1
+	// an additional ExternalReference is created to reference the BaseClass        
         document.SystemUnitClassLib["Lib"].Insert(ca1);
 
         // These assertions are true 
-		// ----------------------------------------------------------------------------------
+	// --------------------------------------------------------------------------------------------------
         // Assert.IsNotNull(document.ExternalReferenceFromAlias("RefB"));
         // Assert.IsNotNull(document.FindByPath(document.SystemUnitClassLib["Lib"]["CA1"].RefBaseClassPath));
         // Assert.AreEqual(document.SystemUnitClassLib["Lib"]["CA1"].BaseClass.Name, "CB1");
-        // ----------------------------------------------------------------------------------        
+        // --------------------------------------------------------------------------------------------------        
     }
 }
 ```
