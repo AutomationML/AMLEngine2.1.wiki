@@ -141,22 +141,22 @@ public void DeriveFromExternalRoleClass()
     // To work with external classes, the ExternalReferenceResolver is needed
     var externalsResolver = ExternalReferenceResolver.Register();	
 	
-    // Find the baseRole Class in the external document.
+    // Find the 'Resource'-RoleClass in the external document.
     // Variant 1: Use the alias path and search from the document. 
     // The alias path is formatted using string interpolation and defined constants 
     var path = $"Base{CAEXPathBuilder.AliasSeparator}{AutomationMLBaseRoleClassLib.Resource}";
     var roleClass = document.FindByPath (path) as RoleFamilyType;
 	
     // Variant 2: Locate the external document and use the standard path
-    var result = externalsResolver.LoadOrGetReferencedDocument(document.ExternalReferenceFromAlias("Base"));
-    if (result.Document == null)
+    var (Document, Message) = externalsResolver.LoadOrGetReferencedDocument(document.ExternalReferenceFromAlias("Base"));
+    if (Document == null)
     {
-	Console.WriteLine(result.Message);
+	Console.WriteLine(Message);
     }
     else
     {
-	// the result.Document ist the document, containing the external library
-	roleClass = result.Document.FindByPath(AutomationMLBaseRoleClassLib.Resource) as RoleFamilyType;
+	// the document_a ist the document, containing the external library
+	roleClass = Document.FindByPath(AutomationMLBaseRoleClassLib.Resource) as RoleFamilyType;
     }
 	
     // To get the external reference by an alias an indexed access is also possible
