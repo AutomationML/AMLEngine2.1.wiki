@@ -8,7 +8,7 @@ This topic contains the following examples:
 <li><a href="#Import-an-external-class">Import an external class</a></li>
 </ul>
 
-These code examples show how to work with external referenced documents using the **Aml.Engine** and the service extension **Aml.Engine.Services**.  
+These code examples show how to work with external referenced documents using the **Aml.Engine** and the service extension **Aml.Engine.Services**.  Minimum engine version to use these examples is [version 3.1.5](https://www.nuget.org/packages/Aml.Engine/3.1.5).
 
 The [`SplitService`](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_SplitService.htm) is used in the examples to outsource libraries into external documents. The [`ExternalReferenceResolver` service](https://automationml.github.io/AMLEngine2.1/html/T_Aml_Engine_Services_ExternalReferenceResolver.htm) is used to resolve references which address CAEX-objects in outsourced external documents. The `ExternalReferenceResolver` can load documents if the path, defined in the `ExternalReference` element is accessible. Local files as well as web resources can be loaded.
 
